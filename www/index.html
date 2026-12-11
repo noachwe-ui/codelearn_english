@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Learn to Code</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-row">
+    <h1 class="brand">Learn to Code</h1>
+    <button id="homebtn" class="icon-btn" type="button" aria-label="List of units and progress" hidden>☰</button>
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark mode">🌙</button>
+  </div>
+  <select id="menu" aria-label="Table of contents: choose a lesson" hidden></select>
+  <div class="progress" id="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <div id="bar"></div>
+  </div>
+</header>
+<main class="screen">
+  <section id="home" class="home" aria-label="List of units"></section>
+  <div class="unitbar" id="unitbar">
+    <button id="back" class="linkbtn" type="button">Back to the list</button>
+    <h2 id="unitname"></h2>
+    <button id="notebtn" class="notebtn" type="button" aria-label="Notes for the unit" aria-expanded="false">Notes</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Parts of the unit"></div>
+  <section class="card notecard" id="notecard" hidden>
+    <p id="notename" class="caption"></p>
+    <textarea id="notetext" dir="auto" rows="6" aria-label="My notes for the unit" placeholder="Write here what was unclear, what did not work, or what is missing"></textarea>
+    <div class="noterow"><span id="notestatus" class="caption"></span><button id="noteclear" class="resetbtn" type="button">Clear note</button></div>
+  </section>
+  <section class="card" id="mainCard">
+    <div id="dots" class="dots" aria-label="Steps in the unit"></div>
+    <p id="step" class="caption" hidden></p>
+    <h2 id="title" hidden></h2>
+    <h2 id="ptitle"></h2>
+    <div id="explain" class="prose"></div>
+    <pre id="example" dir="ltr" tabindex="0" aria-label="Code example"></pre>
+    <textarea id="exedit" class="exedit" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Edit the example" hidden></textarea>
+    <p id="desc" class="task"></p>
+    <textarea id="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Write your code here"></textarea>
+    <div id="options" role="group" aria-label="Possible answers"></div>
+    <div class="actions">
+      <button id="demo" class="btn btn-secondary" type="button">Run example</button>
+      <button id="exreset" class="btn btn-ghost" type="button" hidden>Reset</button>
+      <button id="run" class="btn btn-accent" type="button">Run</button>
+      <button id="hintbtn" class="btn btn-ghost" type="button">Hint</button>
+    </div>
+    <p id="previewlabel" class="caption" hidden>This is how the page looks:</p>
+    <iframe id="preview" class="preview" sandbox="" title="Preview of the page" hidden></iframe>
+  </section>
+  <section class="card" id="feedback" hidden>
+    <p id="nudge" class="nudge" hidden></p>
+    <pre id="hint" dir="ltr" hidden aria-label="Hint"></pre>
+    <pre id="output" dir="ltr" hidden aria-label="What the code printed"></pre>
+    <p id="result" aria-live="polite"></p>
+  </section>
+  <div class="resetrow"><button id="resetunit" class="resetbtn" type="button">Reset progress in this unit</button></div>
+  <p id="credit" class="credit"></p>
+</main>
+<nav class="bottombar" aria-label="Navigation between steps">
+  <button id="prev" class="btn btn-outline" type="button">Previous</button>
+  <span id="counter" class="counter" aria-live="polite"></span>
+  <button id="next" class="btn btn-primary" type="button">Next</button>
+</nav>
+<script src="engine.js"></script>
+<script src="course-en.js"></script>
+<script src="units.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
