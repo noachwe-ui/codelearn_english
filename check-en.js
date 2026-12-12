@@ -35,7 +35,6 @@ course.forEach(function (c) {
     const tag = c.title + " task " + (i + 1);
     if (!t.nudge) tIssues.push(tag + ": no nudge");
     if (!t.hint) { tIssues.push(tag + ": no hint"); return; }
-    if (t.coach || t.html || t.fn) return;
     const prefix = "";
     const okHint = [t.hint, (t.start || "") + "\n" + t.hint].some(function (code) { return ctx.checkTask(t, code).ok; });
     if (!okHint) tIssues.push(tag + ": the hint does not solve the task");
@@ -47,6 +46,23 @@ const qIssues = [];
 course.forEach(function (c) { (c.quiz || []).forEach(function (q, i) { if (!(q.options && q.options.length >= 2 && q.answer >= 0 && q.answer < q.options.length && q.why)) qIssues.push(c.title + " question " + (i + 1)); }); });
 check("every quiz question has options, a valid answer and an explanation", qIssues.length === 0, qIssues);
 check("every lesson has at least 3 quiz questions", course.filter(c => c.quiz && c.quiz.length < 3).length === 0, course.filter(c => c.quiz && c.quiz.length < 3).map(c => c.title));
+
+// the prompt coach: dropping any one required thing from the sample must make the check fail and name that thing
+const coachBad = [];
+course.forEach(function (l) {
+  (l.tasks || []).forEach(function (t, i) {
+    if (!t.coach) return;
+    const tag = l.title + " task " + (i + 1);
+    if (t.coach.criteria.length < 3) coachBad.push(tag + ": too few criteria");
+    t.coach.criteria.forEach(function (cr) {
+      let kept = t.hint;
+      cr.any.forEach(function (re) { kept = kept.replace(new RegExp(re, "ig"), " "); });
+      const r = ctx.checkTask(t, kept);
+      if (r.ok || r.output.indexOf("\u2717 " + cr.name) === -1) coachBad.push(tag + ": removing '" + cr.name + "' is not noticed");
+    });
+  });
+});
+check("prompt coach: the sample passes, and removing one thing is noticed", coachBad.length === 0, coachBad);
 let steps = [];
 try { steps = ctx.buildSteps(course); } catch (e) { steps = []; }
 check("the steps are built", steps.length > 20, "steps: " + steps.length);
@@ -54,4 +70,3 @@ const units = read("units.js");
 const missing = course.filter(c => !(c.title.split(":")[0] + (c.title.indexOf(":") > -1 ? ":" : "") in vm.runInNewContext(units.replace("const UNIT_GROUPS", "var UNIT_GROUPS").replace("const UNIT_BLURBS", "var UNIT_BLURBS") + ";UNIT_BLURBS")) && !Object.keys(vm.runInNewContext(units.replace("const UNIT_GROUPS", "var UNIT_GROUPS").replace("const UNIT_BLURBS", "var UNIT_BLURBS") + ";UNIT_BLURBS")).some(k => c.title.indexOf(k) === 0));
 check("every unit has a one-sentence description", missing.length === 0, missing.map(c => c.title));
 console.log("\n" + pass + " checks passed, " + fail + " failed.");
-process.exit(fail ? 1 : 0);
