@@ -407,7 +407,7 @@ function showPreview(code) {
       if (e.isComposing) return;
       if (e.inputType !== "deleteContentBackward" && e.inputType !== "deleteWordBackward") return;
       const now = Date.now();
-      if (now - last < 120) { e.preventDefault(); return; }
+      if (now - last < 70) { e.preventDefault(); return; }
       last = now;
       if (e.inputType === "deleteWordBackward" && el.selectionStart === el.selectionEnd && el.selectionStart > 0) {
         e.preventDefault();
