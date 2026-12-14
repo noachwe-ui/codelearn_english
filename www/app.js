@@ -172,6 +172,19 @@ function updateFeedback() {
   $("feedback").hidden = !any;
 }
 
+let quizPick = null;
+function pickQuiz(j) {
+  quizPick = j;
+  const opts = $("options").children;
+  for (let i = 0; i < opts.length; i++) opts[i].className = i === j ? "opt picked" : "opt";
+  $("submitq").disabled = false;
+}
+$("submitq").onclick = function () {
+  if (quizPick === null) return;
+  $("quizactions").hidden = true;
+  answerQuiz(quizPick);
+};
+
 function answerQuiz(choice) {
   const s = steps[current];
   const q = s.kind === "exam" ? examQuestion(s.exIndex) : s.quiz;
@@ -345,11 +358,14 @@ function render() {
       b.className = "opt";
       b.type = "button";
       fillRich(b, opt);
-      b.onclick = function () { answerQuiz(j); };
+      b.onclick = function () { if (s.kind === "quiz") pickQuiz(j); else answerQuiz(j); };
       $("options").appendChild(b);
     });
   }
   $("options").hidden = !isQuiz;
+  quizPick = null;
+  $("submitq").disabled = true;
+  $("quizactions").hidden = s.kind !== "quiz";
 
   $("hint").hidden = true;
   $("hint").textContent = "";
@@ -382,6 +398,27 @@ function showPreview(code) {
   $("previewlabel").hidden = code === null;
   if (code !== null) $("preview").srcdoc = previewDoc(code);
 }
+// held-down backspace: at most one character per 120 ms, never whole words
+(function () {
+  let last = 0;
+  function slow(el) {
+    if (!el || !el.addEventListener) return;
+    el.addEventListener("beforeinput", function (e) {
+      if (e.isComposing) return;
+      if (e.inputType !== "deleteContentBackward" && e.inputType !== "deleteWordBackward") return;
+      const now = Date.now();
+      if (now - last < 120) { e.preventDefault(); return; }
+      last = now;
+      if (e.inputType === "deleteWordBackward" && el.selectionStart === el.selectionEnd && el.selectionStart > 0) {
+        e.preventDefault();
+        el.setRangeText("", el.selectionStart - 1, el.selectionStart, "end");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }
+  slow($("code"));
+  slow($("exedit"));
+})();
 $("code").oninput = function () { const s = steps[current]; if (s.kind === "task" && s.task.html) showPreview($("code").value); };
 function exampleCode() { return $("exedit").hidden ? steps[current].example : $("exedit").value; }
 $("exreset").onclick = function () {
@@ -799,7 +836,7 @@ function showHome() {
       }
     }
     card.appendChild(meta);
-    if (ci === nextCi) card.appendChild(makeEl("span", "unit-next", "Recommended next"));
+    if (ci === nextCi) card.appendChild(makeEl("span", "unit-next", "Continue"));
     card.onclick = function () { current = unitTarget(ci); render(); };
     home.appendChild(card);
   });

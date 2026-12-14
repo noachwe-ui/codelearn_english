@@ -166,7 +166,7 @@ textarea {
   border-radius: 12px;
   resize: vertical;
 }
-textarea[hidden], pre[hidden], #options[hidden], .btn[hidden] { display: none; }
+textarea[hidden], pre[hidden], #options[hidden], .btn[hidden], #quizactions[hidden] { display: none; }
 
 /* ===== Buttons (48px+ touch targets, ripple on press) ===== */
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
