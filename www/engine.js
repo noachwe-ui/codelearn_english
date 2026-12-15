@@ -329,13 +329,13 @@ function buildSteps(course) {
     }
     if (c.pages) {
       c.pages.forEach(function (pg) {
-        steps.push({ kind: "explain", ci: ci, html: !!c.html, title: pg.title ? c.title + " - " + pg.title : c.title, paras: pg.text || [], example: pg.example, trace: pg.trace, list: pg.list, tip: pg.tip, warn: pg.warn });
+        steps.push({ kind: "explain", ci: ci, html: !!c.html, lang: c.lang, setup: c.setup, title: pg.title ? c.title + " - " + pg.title : c.title, paras: pg.text || [], example: pg.example, trace: pg.trace, list: pg.list, tip: pg.tip, warn: pg.warn });
       });
     } else {
-      steps.push({ kind: "explain", ci: ci, title: c.title, paras: c.explain || [], example: c.example });
+      steps.push({ kind: "explain", ci: ci, lang: c.lang, setup: c.setup, title: c.title, paras: c.explain || [], example: c.example });
     }
     (c.tasks || []).forEach(function (t, i) {
-      steps.push({ kind: "task", ci: ci, html: !!c.html, title: c.title + " - Task " + (i + 1) + " of " + c.tasks.length, task: t });
+      steps.push({ kind: "task", ci: ci, html: !!c.html, lang: c.lang, setup: c.setup, title: c.title + " - Task " + (i + 1) + " of " + c.tasks.length, task: t });
     });
     (c.quiz || []).forEach(function (q, i) {
       steps.push({ kind: "quiz", ci: ci, title: c.title + " - Question " + (i + 1) + " of " + c.quiz.length, quiz: q });

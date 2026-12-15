@@ -13510,5 +13510,1541 @@ const course = [
     "why": "Code from an `AI` tool needs a check, even when it looks perfect. Reading it and running it on edge cases is the habit that matters most."
    }
   ]
+ },
+ {
+  "title": "Python 1: The first command",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "A second language: Python",
+    "text": [
+     "Python (`Python`) is one of the most popular programming languages in the world. It is used to build websites, analyze data, automate work and build artificial intelligence.",
+     "Its code reads almost like English. If you learned `JavaScript`, many things will look familiar, and where they are different we will point it out."
+    ],
+    "tip": "You can write Python code and run it right here. There is nothing to install."
+   },
+   {
+    "title": "Printing with `print`",
+    "text": [
+     "To show something on the screen, write `print` followed by parentheses. Inside the parentheses, put what you want to show.",
+     "You write text between quotation marks. Everything between the quotation marks is shown exactly as it is."
+    ],
+    "example": "print(\"Hello, world!\")",
+    "trace": [
+     [
+      "print",
+      "The command that shows something on the screen."
+     ],
+     [
+      "( )",
+      "The parentheses hold what you are showing."
+     ],
+     [
+      "\"Hello, world!\"",
+      "Text between quotation marks. This is what will appear on the screen."
+     ]
+    ],
+    "warn": "In Python there is no semicolon at the end of a line. Each command is written on its own line."
+   },
+   {
+    "title": "Several lines",
+    "text": [
+     "The code runs from top to bottom, line by line. Each `print` prints a new line."
+    ],
+    "example": "print(\"Good morning\")\nprint(\"Good night\")",
+    "trace": [
+     [
+      "print(\"Good morning\")",
+      "The first line runs first, and prints `Good morning`."
+     ],
+     [
+      "print(\"Good night\")",
+      "The second line runs after it, and prints `Good night` on a new line."
+     ]
+    ]
+   },
+   {
+    "title": "Text or number",
+    "text": [
+     "You write a number without quotation marks, and you can calculate with it. You write text between quotation marks, and Python prints it exactly as it is.",
+     "In the example, the first line is text and the second is a calculation. Notice the difference in the result."
+    ],
+    "example": "print(\"2 + 3\")\nprint(2 + 3)",
+    "trace": [
+     [
+      "print(\"2 + 3\")",
+      "Text between quotation marks. Printed as it is: `2 + 3`."
+     ],
+     [
+      "print(2 + 3)",
+      "A calculation. Python works it out and prints `5`."
+     ]
+    ]
+   },
+   {
+    "title": "Several values on one line",
+    "text": [
+     "You can print several things on one line if you separate them with a comma. Python puts a space between the values."
+    ],
+    "example": "print(\"Age:\", 12)\nprint(\"Total:\", 5 + 3)",
+    "trace": [
+     [
+      "print(\"Age:\", 12)",
+      "Prints `Age: 12`, with an automatic space between the two values."
+     ],
+     [
+      "print(\"Total:\", 5 + 3)",
+      "First `5 + 3` is calculated, and then `Total: 8` is printed."
+     ]
+    ],
+    "tip": "The comma is inside the parentheses of `print`. It is not part of the text."
+   },
+   {
+    "title": "Comments",
+    "text": [
+     "A line that starts with `#` is a comment. Python ignores it, and it is meant for the people who read the code.",
+     "You can also switch off a line of code for a while: put `#` in front of it, and it does not run."
+    ],
+    "example": "print(\"A\")\n# this line is only a note\nprint(\"B\")",
+    "trace": [
+     [
+      "print(\"A\")",
+      "Runs and prints `A`."
+     ],
+     [
+      "# this line is only a note",
+      "A comment. It has no effect at all on the result."
+     ],
+     [
+      "print(\"B\")",
+      "Runs and prints `B`."
+     ]
+    ],
+    "tip": "You can write comments in Hebrew too."
+   },
+   {
+    "title": "When something goes wrong",
+    "text": [
+     "When there is a mistake, Python shows an error message and says which line it is on. The common mistakes are a quotation mark that was not closed, a missing bracket, and a spelling mistake in `print`.",
+     "Here we explain the error in plain words and say what to check. When you read Python messages in other tools, look for the line number first."
+    ],
+    "warn": "Capital and small letters matter. `Print` is not the same as `print`."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Write code that prints the text `Hello, Python`.",
+    "start": "# write your code here\n",
+    "expected": "Hello, Python",
+    "hint": "print(\"Hello, Python\")",
+    "nudge": "Which command prints? And how do you write text inside it?"
+   },
+   {
+    "desc": "Print two lines: first `Good morning` and then `Good night`. Each one in its own print.",
+    "start": "# write your code here\n",
+    "expected": "Good morning\nGood night",
+    "hint": "print(\"Good morning\")\nprint(\"Good night\")",
+    "nudge": "You need two `print` commands, one under the other."
+   },
+   {
+    "desc": "Print the result of `6 * 7`. It is a calculation, so no quotation marks.",
+    "start": "# write your code here\n",
+    "expected": "42",
+    "hint": "print(6 * 7)",
+    "nudge": "Without quotation marks Python calculates, and with quotation marks it prints text."
+   },
+   {
+    "desc": "Print on one line the text `Total:` followed by the result of `5 + 3`. Separate them with a comma.",
+    "start": "# write your code here\n",
+    "expected": "Total: 8",
+    "hint": "print(\"Total:\", 5 + 3)",
+    "nudge": "Two values inside the same parentheses, with a comma between them."
+   },
+   {
+    "desc": "The code already has one line switched off with a comment. Add a line that prints `End`, and do not change the other lines.",
+    "start": "print(\"Start\")\n# print(\"Skip me\")\n",
+    "expected": "Start\nEnd",
+    "hint": "print(\"Start\")\n# print(\"Skip me\")\nprint(\"End\")",
+    "nudge": "What comes after `#` does not run. Add a new line at the end."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the line `print(2 + 3)` print?",
+    "options": [
+     "`5`",
+     "`2 + 3`",
+     "`23`",
+     "Error"
+    ],
+    "answer": 0,
+    "why": "Without quotation marks Python calculates. The `+` sign adds two numbers, and the result is `5`."
+   },
+   {
+    "q": "Which line is a comment?",
+    "options": [
+     "`// note`",
+     "`# note`",
+     "`<!-- note -->`",
+     "`print(note)`"
+    ],
+    "answer": 1,
+    "why": "In Python a comment starts with `#`. The other signs belong to other languages."
+   },
+   {
+    "q": "What does the line `print(\"Hi\", 5)` print?",
+    "options": [
+     "`Hi5`",
+     "`Hi 5`",
+     "`\"Hi\" 5`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "A comma between two values prints both on one line, with a space between them."
+   },
+   {
+    "q": "Which line will cause an error?",
+    "options": [
+     "`print(\"A\")`",
+     "`print(\"A)`",
+     "`print(5)`",
+     "`print(\"A\", \"B\")`"
+    ],
+    "answer": 1,
+    "why": "In the line `print(\"A)` the quotation mark was opened and not closed, so Python does not know where the text ends."
+   }
+  ]
+ },
+ {
+  "title": "Python 2: Variables and calculations",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "A variable: a name with a value",
+    "text": [
+     "A variable is a name that holds a value the computer remembers. You create it with the `=` sign: the name on the left, and the value on the right.",
+     "In Python you do not need a special word like `let`. You write the name, the `=` and the value, and that is it."
+    ],
+    "example": "name = \"Dana\"\nage = 12\nprint(name)\nprint(age)",
+    "trace": [
+     [
+      "name = \"Dana\"",
+      "A variable named `name` is created, and its value is the text `Dana`."
+     ],
+     [
+      "age = 12",
+      "A variable named `age` is created, and its value is the number `12`."
+     ],
+     [
+      "print(name)",
+      "Prints the value of `name`: `Dana`."
+     ],
+     [
+      "print(age)",
+      "Prints the value of `age`: `12`."
+     ]
+    ],
+    "tip": "Variable names in Python are usually written in small letters, with an underscore between words, like `my_name`."
+   },
+   {
+    "title": "Changing a value",
+    "text": [
+     "You can give a variable a new value, and the old value disappears. You can also work out a new value from the old one.",
+     "Python first works out the right side of `=`, and only then saves the result under the name on the left."
+    ],
+    "example": "score = 10\nscore = score + 5\nprint(score)",
+    "trace": [
+     [
+      "score = 10",
+      "A variable is created with the value `10`."
+     ],
+     [
+      "score = score + 5",
+      "The right side is calculated (`10 + 5`) and the result is saved under the name `score`."
+     ],
+     [
+      "print(score)",
+      "Prints `15`."
+     ]
+    ]
+   },
+   {
+    "title": "Calculations",
+    "text": [
+     "Python can calculate: `+` adds, `-` subtracts, `*` multiplies and `/` divides.",
+     "There are also three special operations: `//` divides without a remainder, `%` gives the remainder of a division, and `**` is a power."
+    ],
+    "example": "print(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)",
+    "trace": [
+     [
+      "print(7 / 2)",
+      "Regular division: `3.5`."
+     ],
+     [
+      "print(7 // 2)",
+      "Division without a remainder. Only the whole part is left: `3`."
+     ],
+     [
+      "print(7 % 2)",
+      "The remainder of the division: `1`."
+     ],
+     [
+      "print(2 ** 3)",
+      "Two to the power of three: `8`."
+     ]
+    ],
+    "warn": "Division with `/` always gives a number with a decimal point, even when the result is round. For example `6 / 2` gives `3.0`."
+   },
+   {
+    "title": "Joining text",
+    "text": [
+     "You can join texts with `+`, and they will be stuck together. You cannot join text and a number without turning the number into text with `str`."
+    ],
+    "example": "first = \"Good \"\nsecond = \"morning\"\nprint(first + second)\nprint(\"Age: \" + str(12))",
+    "trace": [
+     [
+      "print(first + second)",
+      "Two texts are joined, and you get `Good morning`."
+     ],
+     [
+      "print(\"Age: \" + str(12))",
+      "The function `str` turns `12` into text, and then you can join: `Age: 12`."
+     ]
+    ],
+    "warn": "The line `\"Age: \" + 12` causes an error, because you cannot join text and a number."
+   },
+   {
+    "title": "Text with values: `f-string`",
+    "text": [
+     "A convenient way to put variables inside text is called an `f-string`. You write `f` before the quotation marks, and put each variable inside curly brackets.",
+     "Python replaces each pair of curly brackets with the value of the variable."
+    ],
+    "example": "name = \"Noa\"\nage = 12\nprint(f\"{name} is {age} years old\")",
+    "trace": [
+     [
+      "f\"...\"",
+      "The `f` before the quotation marks switches on the pasting of values into the text."
+     ],
+     [
+      "{name}",
+      "Replaced with the value of the variable `name`: `Noa`."
+     ],
+     [
+      "{age}",
+      "Replaced with the value of the variable `age`: `12`. There is no need for `str`."
+     ]
+    ],
+    "tip": "Usually an `f-string` is more convenient than joining with `+`."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Create a variable `city` with the text `Haifa`, and print it.",
+    "start": "# write your code here\n",
+    "expected": "Haifa",
+    "hint": "city = \"Haifa\"\nprint(city)",
+    "nudge": "First create the variable with `=`, and then print it."
+   },
+   {
+    "desc": "The variables `price` and `quantity` already exist. Print the total price: the price times the quantity.",
+    "start": "price = 20\nquantity = 3\n",
+    "expected": "60",
+    "hint": "price = 20\nquantity = 3\nprint(price * quantity)",
+    "nudge": "You can calculate directly inside the parentheses of `print`, using the variable names."
+   },
+   {
+    "desc": "The variable `count` starts with the value `5`. Increase it by `2` with a new calculation, and print it.",
+    "start": "count = 5\n",
+    "expected": "7",
+    "hint": "count = 5\ncount = count + 2\nprint(count)",
+    "nudge": "Python works out the right side and saves it under the name on the left."
+   },
+   {
+    "desc": "Print the remainder of `17` divided by `5`.",
+    "start": "# write your code here\n",
+    "expected": "2",
+    "hint": "print(17 % 5)",
+    "nudge": "Which sign gives the remainder of a division?"
+   },
+   {
+    "desc": "The variables `name` and `age` already exist. Use an `f-string` to print the sentence `Noa is 12 years old`.",
+    "start": "name = \"Noa\"\nage = 12\n",
+    "expected": "Noa is 12 years old",
+    "hint": "name = \"Noa\"\nage = 12\nprint(f\"{name} is {age} years old\")",
+    "nudge": "Put `f` before the quotation marks, and the variable names inside curly brackets."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "x = 4\nx = x * 2\nprint(x)",
+    "options": [
+     "`4`",
+     "`8`",
+     "`x * 2`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "First `x` is `4`. Then `4 * 2` is calculated and the result, `8`, is saved under the name `x`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "print(7 // 2)",
+    "options": [
+     "`3.5`",
+     "`3`",
+     "`1`",
+     "`4`"
+    ],
+    "answer": 1,
+    "why": "The `//` sign divides and keeps only the whole part, so `7 // 2` gives `3`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "print(\"5\" + \"3\")",
+    "options": [
+     "`8`",
+     "`53`",
+     "`5 3`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "Both values are text, so `+` joins them to each other and does not calculate. The result is `53`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "n = 3\nprint(f\"n is {n}\")",
+    "options": [
+     "`n is 3`",
+     "`n is {n}`",
+     "`f\"n is 3\"`",
+     "Error"
+    ],
+    "answer": 0,
+    "why": "In an `f-string` the curly brackets are replaced by the value of the variable, so `n is 3` is printed."
+   }
+  ]
+ },
+ {
+  "title": "Python 3: Conditions and a first function",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Comparisons",
+    "text": [
+     "To check something, you compare. A comparison gives `True` or `False`, meaning correct or not correct. In Python these two words are written with a capital letter at the start.",
+     "The comparisons: `==` equal, `!=` not equal, `>` greater, `<` smaller, `>=` greater or equal, and `<=` smaller or equal."
+    ],
+    "example": "print(5 > 3)\nprint(5 == 6)\nprint(\"a\" != \"b\")",
+    "trace": [
+     [
+      "print(5 > 3)",
+      "Five is greater than three, so `True`."
+     ],
+     [
+      "print(5 == 6)",
+      "Five is not equal to six, so `False`."
+     ],
+     [
+      "print(\"a\" != \"b\")",
+      "The texts are different from each other, so `True`."
+     ]
+    ],
+    "warn": "One `=` sign saves a value in a variable. Two signs, `==`, compare two values."
+   },
+   {
+    "title": "`if`: deciding what to do",
+    "text": [
+     "With `if` the code runs only when the condition is true. After the condition you write a colon (`:`), and the lines that will run are moved four spaces inward.",
+     "The indentation, meaning the spaces at the start of the line, is part of the language. It tells Python which lines belong to the `if`."
+    ],
+    "example": "age = 15\nif age >= 13:\n    print(\"Teen\")\nprint(\"Done\")",
+    "trace": [
+     [
+      "age = 15",
+      "A variable is created with the value `15`."
+     ],
+     [
+      "if age >= 13:",
+      "The condition: is `age` greater than or equal to `13`? Here, yes. The colon at the end is important."
+     ],
+     [
+      "    print(\"Teen\")",
+      "The line is indented, so it belongs to the `if`. It runs only when the condition is true."
+     ],
+     [
+      "print(\"Done\")",
+      "The line is not indented, so it always runs."
+     ]
+    ]
+   },
+   {
+    "title": "`else` and `elif`",
+    "text": [
+     "`else` says what to do when the condition is not true. `elif` (short for `else if`) adds another condition.",
+     "Python checks from top to bottom, and stops at the first option that fits. The rest are not checked."
+    ],
+    "example": "score = 72\nif score >= 90:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "trace": [
+     [
+      "if score >= 90:",
+      "Is the score `90` or more? No, because it is `72`. We move on."
+     ],
+     [
+      "elif score >= 70:",
+      "Is the score `70` or more? Yes."
+     ],
+     [
+      "    print(\"B\")",
+      "Prints `B`. Here Python stops and does not check the `else`."
+     ],
+     [
+      "else:",
+      "Runs only if none of the conditions above was true."
+     ]
+    ],
+    "tip": "You can write as many `elif` as you want, but only one `if` at the start and one `else` at the end."
+   },
+   {
+    "title": "And, or, not",
+    "text": [
+     "To join conditions you use words: `and`, `or` and `not`.",
+     "Unlike `JavaScript`, there is no need for signs like `&&`. In Python you write words."
+    ],
+    "example": "age = 20\nhas_ticket = True\nif age >= 18 and has_ticket:\n    print(\"Enter\")",
+    "trace": [
+     [
+      "has_ticket = True",
+      "A variable with the value `True`, meaning correct."
+     ],
+     [
+      "if age >= 18 and has_ticket:",
+      "Both conditions must be met: an age of `18` or more, and also a ticket."
+     ],
+     [
+      "    print(\"Enter\")",
+      "Both conditions are true, so `Enter` is printed."
+     ]
+    ]
+   },
+   {
+    "title": "A first function",
+    "text": [
+     "A function is code with a name that you can run again and again. You define it with `def`, a name, parentheses and a colon. Its code is indented, and `return` sends a value out.",
+     "To run a function you write its name, followed by parentheses with the values it receives."
+    ],
+    "example": "def double(n):\n    return n * 2\n\nprint(double(4))",
+    "trace": [
+     [
+      "def double(n):",
+      "Defines a function named `double` that receives one value, `n`."
+     ],
+     [
+      "    return n * 2",
+      "Returns `n` times `2`."
+     ],
+     [
+      "print(double(4))",
+      "Runs the function with `4`. It returns `8`, and that is what is printed."
+     ]
+    ],
+    "tip": "A function without `return` gives back `None`, meaning nothing."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "The variable `temperature` already exists. If it is greater than `30`, print `Hot`, and otherwise print `Nice`.",
+    "start": "temperature = 31\n",
+    "expected": "Hot",
+    "hint": "temperature = 31\nif temperature > 30:\n    print(\"Hot\")\nelse:\n    print(\"Nice\")",
+    "nudge": "Use `if` with a colon, and `else` for the second option. Do not forget the indentation."
+   },
+   {
+    "desc": "The variable `score` already exists. Print `A` if it is `90` or more, `B` if it is `70` or more, and otherwise `C`.",
+    "start": "score = 72\n",
+    "expected": "B",
+    "hint": "score = 72\nif score >= 90:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "nudge": "Start with `if`, continue with `elif` and finish with `else`."
+   },
+   {
+    "desc": "Write a function `is_adult` that receives an age and returns `True` if it is `18` or more, and otherwise `False`.",
+    "start": "def is_adult(age):\n    \n",
+    "fn": "is_adult",
+    "tests": [
+     [
+      [
+       18
+      ],
+      true
+     ],
+     [
+      [
+       17
+      ],
+      false
+     ],
+     [
+      [
+       40
+      ],
+      true
+     ],
+     [
+      [
+       5
+      ],
+      false
+     ]
+    ],
+    "hint": "def is_adult(age):\n    return age >= 18",
+    "nudge": "The comparison itself already gives `True` or `False`. You can return it directly."
+   },
+   {
+    "desc": "Write a function `grade` that receives a score and returns `\"A\"` from `90` and up, `\"B\"` from `70` and up, and otherwise `\"C\"`.",
+    "start": "def grade(score):\n    \n",
+    "fn": "grade",
+    "tests": [
+     [
+      [
+       95
+      ],
+      "A"
+     ],
+     [
+      [
+       90
+      ],
+      "A"
+     ],
+     [
+      [
+       75
+      ],
+      "B"
+     ],
+     [
+      [
+       70
+      ],
+      "B"
+     ],
+     [
+      [
+       40
+      ],
+      "C"
+     ]
+    ],
+    "hint": "def grade(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 70:\n        return \"B\"\n    else:\n        return \"C\"",
+    "nudge": "Each `return` is indented under its own condition."
+   },
+   {
+    "desc": "Write a function `max_of_two` that receives two numbers and returns the bigger of the two.",
+    "start": "def max_of_two(a, b):\n    \n",
+    "fn": "max_of_two",
+    "tests": [
+     [
+      [
+       3,
+       7
+      ],
+      7
+     ],
+     [
+      [
+       9,
+       2
+      ],
+      9
+     ],
+     [
+      [
+       5,
+       5
+      ],
+      5
+     ],
+     [
+      [
+       -1,
+       -4
+      ],
+      -1
+     ]
+    ],
+    "hint": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return b",
+    "nudge": "Compare `a` with `b`, and return the one that is bigger."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "if 5 > 3:\n    print(\"Yes\")\nprint(\"End\")",
+    "options": [
+     "Only `Yes`",
+     "Only `End`",
+     "`Yes` and then `End`",
+     "Nothing"
+    ],
+    "answer": 2,
+    "why": "The condition is true, so `Yes` is printed. The line `print(\"End\")` is not indented, so it always runs."
+   },
+   {
+    "q": "What is missing in the line `if age > 5`?",
+    "options": [
+     "A colon at the end of the line",
+     "Curly brackets",
+     "A semicolon",
+     "The word `then`"
+    ],
+    "answer": 0,
+    "why": "In Python every `if` line ends with a colon, followed by the indented lines."
+   },
+   {
+    "q": "What is printed?",
+    "code": "def add(a, b):\n    a + b\n\nprint(add(2, 3))",
+    "options": [
+     "`5`",
+     "`None`",
+     "Error",
+     "`2 3`"
+    ],
+    "answer": 1,
+    "why": "The function calculated `a + b` but did not write `return`, so it returns `None`."
+   },
+   {
+    "q": "Which sign compares two values?",
+    "options": [
+     "`=`",
+     "`==`",
+     "`=>`",
+     "`:=`"
+    ],
+    "answer": 1,
+    "why": "The `=` sign saves a value in a variable, while `==` compares two values."
+   }
+  ]
+ },
+ {
+  "title": "Queries 1: The first query",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "What is a database?",
+    "text": [
+     "A database is a place where a lot of organized information is stored. Almost every app uses one: stores, banks, social networks and more.",
+     "The information is stored in tables, like in a spreadsheet. Each table has columns (kinds of information, like a name or an age) and rows (one item, like one pet).",
+     "To ask a database questions you use a language called `SQL`. You write a query, meaning a question, and you get a table with the answer."
+    ],
+    "tip": "Here too you can write and run queries right on the screen, with nothing to install."
+   },
+   {
+    "title": "Our table",
+    "text": [
+     "In this course we will work with a table named `pets`, which holds details about pets. Each row is one animal, and each column is one detail about it.",
+     "The columns: `id` (an identifying number), `name` (the name), `type` (the kind: `cat`, `dog` or `bird`), `age` (the age) and `weight` (the weight in kilograms).",
+     "Press Run example to see the whole table."
+    ],
+    "example": "SELECT * FROM pets;",
+    "trace": [
+     [
+      "SELECT",
+      "The command that says: show me data."
+     ],
+     [
+      "*",
+      "The star stands for all the columns."
+     ],
+     [
+      "FROM pets",
+      "From the table `pets`."
+     ]
+    ],
+    "tip": "The table has eight rows, meaning eight animals."
+   },
+   {
+    "title": "Choosing columns",
+    "text": [
+     "After `SELECT` you write which columns to show, and after `FROM` you write from which table. To show several columns, separate them with a comma."
+    ],
+    "example": "SELECT name, age FROM pets;",
+    "trace": [
+     [
+      "SELECT name, age",
+      "Shows only the columns `name` and `age`."
+     ],
+     [
+      "FROM pets",
+      "From the table `pets`."
+     ]
+    ],
+    "tip": "The order of the columns in the result is the order in which you wrote them."
+   },
+   {
+    "title": "Writing rules",
+    "text": [
+     "The keywords of `SQL`, like `SELECT` and `FROM`, are usually written in capital letters. It is not required, but it helps reading.",
+     "At the end of a query you put a semicolon (`;`). When the query is long, you can break it into several lines."
+    ],
+    "example": "SELECT name\nFROM pets;",
+    "trace": [
+     [
+      "SELECT name",
+      "The first line says what to show."
+     ],
+     [
+      "FROM pets;",
+      "The second line says from where. The semicolon ends the query."
+     ]
+    ],
+    "warn": "A spelling mistake in a column name, for example `nme` instead of `name`, causes an error."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show the names of all the pets (the `name` column).",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Mia"
+     ],
+     [
+      "Rex"
+     ],
+     [
+      "Bo"
+     ],
+     [
+      "Luna"
+     ],
+     [
+      "Coco"
+     ],
+     [
+      "Max"
+     ],
+     [
+      "Nala"
+     ],
+     [
+      "Kiwi"
+     ]
+    ],
+    "hint": "SELECT name FROM pets;",
+    "nudge": "What do you show (`SELECT`), and from which table (`FROM`)?"
+   },
+   {
+    "desc": "Show the columns `name` and `type` of all the animals.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Mia",
+      "cat"
+     ],
+     [
+      "Rex",
+      "dog"
+     ],
+     [
+      "Bo",
+      "dog"
+     ],
+     [
+      "Luna",
+      "cat"
+     ],
+     [
+      "Coco",
+      "bird"
+     ],
+     [
+      "Max",
+      "dog"
+     ],
+     [
+      "Nala",
+      "cat"
+     ],
+     [
+      "Kiwi",
+      "bird"
+     ]
+    ],
+    "hint": "SELECT name, type FROM pets;",
+    "nudge": "Two columns, with a comma between them."
+   },
+   {
+    "desc": "Show all the columns of all the animals, without writing the column names.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      1,
+      "Mia",
+      "cat",
+      3,
+      4
+     ],
+     [
+      2,
+      "Rex",
+      "dog",
+      5,
+      18
+     ],
+     [
+      3,
+      "Bo",
+      "dog",
+      1,
+      6
+     ],
+     [
+      4,
+      "Luna",
+      "cat",
+      7,
+      4
+     ],
+     [
+      5,
+      "Coco",
+      "bird",
+      2,
+      1
+     ],
+     [
+      6,
+      "Max",
+      "dog",
+      9,
+      25
+     ],
+     [
+      7,
+      "Nala",
+      "cat",
+      1,
+      3
+     ],
+     [
+      8,
+      "Kiwi",
+      "bird",
+      4,
+      1
+     ]
+    ],
+    "hint": "SELECT * FROM pets;",
+    "nudge": "Which sign stands for all the columns?"
+   },
+   {
+    "desc": "Show only the ages (the `age` column) of all the animals.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      1
+     ],
+     [
+      7
+     ],
+     [
+      2
+     ],
+     [
+      9
+     ],
+     [
+      1
+     ],
+     [
+      4
+     ]
+    ],
+    "hint": "SELECT age FROM pets;",
+    "nudge": "Just one column."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the line `SELECT name FROM pets;` say?",
+    "options": [
+     "Show the `name` column from the table `pets`",
+     "Delete the table `pets`",
+     "Add a column named `name`",
+     "Change the value `name`"
+    ],
+    "answer": 0,
+    "why": "`SELECT` shows data. After it comes the column, and after `FROM` the name of the table."
+   },
+   {
+    "q": "What does the `*` sign mean after `SELECT`?",
+    "options": [
+     "All the columns",
+     "Multiplication",
+     "A comment",
+     "The first row"
+    ],
+    "answer": 0,
+    "why": "The star asks to show all the columns of the table, without writing them one by one."
+   },
+   {
+    "q": "What is a row in a table?",
+    "options": [
+     "One item, like one pet with all the details about it",
+     "A kind of information, like a name or an age",
+     "The name of the table",
+     "A query that was already written"
+    ],
+    "answer": 0,
+    "why": "Each row holds one item. The kinds of information are the columns."
+   },
+   {
+    "q": "What is missing in the query `SELECT name age FROM pets;`?",
+    "options": [
+     "A comma between `name` and `age`",
+     "A colon",
+     "Brackets",
+     "The word `AND`"
+    ],
+    "answer": 0,
+    "why": "When you show several columns, you separate them with a comma."
+   }
+  ]
+ },
+ {
+  "title": "Queries 2: Filtering rows",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Filtering with a condition",
+    "text": [
+     "Most of the time you do not want all the rows, only some of them. To filter you use `WHERE`, followed by a condition. Only rows that meet the condition appear in the result.",
+     "`WHERE` comes after `FROM`."
+    ],
+    "example": "SELECT name, age FROM pets WHERE age > 3;",
+    "trace": [
+     [
+      "SELECT name, age",
+      "Shows the name and the age."
+     ],
+     [
+      "FROM pets",
+      "From the table `pets`."
+     ],
+     [
+      "WHERE age > 3",
+      "But only of animals whose age is greater than `3`."
+     ]
+    ]
+   },
+   {
+    "title": "Comparisons",
+    "text": [
+     "The comparisons: `=` equal, `<>` not equal, `>` greater, `<` smaller, `>=` greater or equal, and `<=` smaller or equal.",
+     "You write text in single quotation marks, like `'dog'`. You write a number without quotation marks."
+    ],
+    "example": "SELECT name FROM pets WHERE type = 'dog';",
+    "trace": [
+     [
+      "WHERE type = 'dog'",
+      "The condition: the value in the `type` column is `dog`."
+     ]
+    ],
+    "warn": "Unlike `Python` and `JavaScript`, in a comparison you write one `=` and not two."
+   },
+   {
+    "title": "Several conditions",
+    "text": [
+     "`AND` requires that both conditions are met. `OR` requires that at least one of them is met."
+    ],
+    "example": "SELECT name FROM pets\nWHERE type = 'cat' AND age > 2;",
+    "trace": [
+     [
+      "WHERE type = 'cat'",
+      "The first condition: the animal is a cat."
+     ],
+     [
+      "AND age > 2;",
+      "And the second condition too: the age is greater than `2`. Only older cats will appear."
+     ]
+    ],
+    "tip": "You can join several conditions, and use parentheses to make clear what comes first."
+   },
+   {
+    "title": "When there is no result",
+    "text": [
+     "If no row meets the condition, the query does not fail. It simply returns an empty result, with no rows."
+    ],
+    "example": "SELECT name FROM pets WHERE age > 20;",
+    "trace": [
+     [
+      "WHERE age > 20",
+      "There is no animal of that age, so the result is empty."
+     ]
+    ],
+    "tip": "An empty result is not an error. It says that nothing was found."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show the names of all the dogs (the `type` column equals `dog`).",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Rex"
+     ],
+     [
+      "Bo"
+     ],
+     [
+      "Max"
+     ]
+    ],
+    "hint": "SELECT name FROM pets WHERE type = 'dog';",
+    "nudge": "After `FROM pets` add `WHERE` and a condition. You write text in quotation marks."
+   },
+   {
+    "desc": "Show the names of the animals whose age is greater than `3`.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Rex"
+     ],
+     [
+      "Luna"
+     ],
+     [
+      "Max"
+     ],
+     [
+      "Kiwi"
+     ]
+    ],
+    "hint": "SELECT name FROM pets WHERE age > 3;",
+    "nudge": "You write numbers without quotation marks."
+   },
+   {
+    "desc": "Show the name and the age of the cats whose age is `2` or more.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Mia",
+      3
+     ],
+     [
+      "Luna",
+      7
+     ]
+    ],
+    "hint": "SELECT name, age FROM pets WHERE type = 'cat' AND age >= 2;",
+    "nudge": "Two conditions must be met together. Which word joins them?"
+   },
+   {
+    "desc": "Show the names of the cats and also of the birds (using `OR`).",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Mia"
+     ],
+     [
+      "Luna"
+     ],
+     [
+      "Coco"
+     ],
+     [
+      "Nala"
+     ],
+     [
+      "Kiwi"
+     ]
+    ],
+    "hint": "SELECT name FROM pets WHERE type = 'cat' OR type = 'bird';",
+    "nudge": "It is enough that one of the conditions is met. Write `type` again in each condition."
+   },
+   {
+    "desc": "Show all the columns of the animals that weigh less than `5` kilograms.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      1,
+      "Mia",
+      "cat",
+      3,
+      4
+     ],
+     [
+      4,
+      "Luna",
+      "cat",
+      7,
+      4
+     ],
+     [
+      5,
+      "Coco",
+      "bird",
+      2,
+      1
+     ],
+     [
+      7,
+      "Nala",
+      "cat",
+      1,
+      3
+     ],
+     [
+      8,
+      "Kiwi",
+      "bird",
+      4,
+      1
+     ]
+    ],
+    "hint": "SELECT * FROM pets WHERE weight < 5;",
+    "nudge": "The star shows all the columns, and `WHERE` filters by `weight`."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which query shows only the dogs?",
+    "options": [
+     "`SELECT * FROM pets WHERE type = 'dog';`",
+     "`SELECT * FROM pets WHERE type == 'dog';`",
+     "`SELECT * FROM pets WHERE dog;`",
+     "`SELECT dog FROM pets;`"
+    ],
+    "answer": 0,
+    "why": "In a `SQL` condition you write one `=`, and the text is written in quotation marks."
+   },
+   {
+    "q": "What is the difference between `AND` and `OR`?",
+    "options": [
+     "With `AND` both conditions must be met, and with `OR` it is enough that one is met",
+     "There is no difference between them",
+     "With `OR` both conditions must be met",
+     "`AND` is used only for numbers"
+    ],
+    "answer": 0,
+    "why": "`AND` makes the result smaller, because all the conditions are required. `OR` makes it bigger, because one condition is enough."
+   },
+   {
+    "q": "What does a query return if no row meets the condition?",
+    "options": [
+     "An empty result, with no rows",
+     "Error",
+     "All the rows",
+     "One row with the value `0`"
+    ],
+    "answer": 0,
+    "why": "When nothing is found, you get an empty result. This is a valid answer and not an error."
+   },
+   {
+    "q": "How do you correctly write the text `dog` in a condition?",
+    "options": [
+     "`'dog'`",
+     "`dog`",
+     "`(dog)`",
+     "`#dog#`"
+    ],
+    "answer": 0,
+    "why": "You write text in a condition in single quotation marks. Without quotation marks `SQL` thinks that `dog` is the name of a column."
+   }
+  ]
+ },
+ {
+  "title": "Queries 3: Sorting and limiting",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Ordering the result",
+    "text": [
+     "By default the rows appear in the order in which they were saved. To order them you use `ORDER BY` and the name of a column. The regular order is ascending, from small to big.",
+     "To get a descending order, from big to small, add `DESC` after the column name."
+    ],
+    "example": "SELECT name, age FROM pets\nORDER BY age DESC;",
+    "trace": [
+     [
+      "SELECT name, age FROM pets",
+      "Shows the name and the age of all the animals."
+     ],
+     [
+      "ORDER BY age DESC;",
+      "Orders by age, from big to small."
+     ]
+    ]
+   },
+   {
+    "title": "Limiting the number of rows",
+    "text": [
+     "With `LIMIT` and a number you get only the first rows of the result. Together with `ORDER BY` you can find, for example, the oldest animal."
+    ],
+    "example": "SELECT name, age FROM pets\nORDER BY age DESC\nLIMIT 3;",
+    "trace": [
+     [
+      "ORDER BY age DESC",
+      "First order from the oldest to the youngest."
+     ],
+     [
+      "LIMIT 3;",
+      "Then take only the first three: the three oldest animals."
+     ]
+    ],
+    "tip": "First order and then limit. Without an order, `LIMIT` takes unpredictable rows."
+   },
+   {
+    "title": "An alias for a column",
+    "text": [
+     "With `AS` you can give a column a different name in the result. It does not change the table, only the heading in the result."
+    ],
+    "example": "SELECT name AS pet_name FROM pets;",
+    "trace": [
+     [
+      "name AS pet_name",
+      "The column `name` will be shown under the heading `pet_name`."
+     ]
+    ]
+   },
+   {
+    "title": "No duplicates",
+    "text": [
+     "When you add `DISTINCT` after `SELECT`, each value appears only once. This way you can see which kinds there are in the table, without repeating the same kind."
+    ],
+    "example": "SELECT DISTINCT type FROM pets;",
+    "trace": [
+     [
+      "SELECT DISTINCT type",
+      "Shows the values in the `type` column, each value once."
+     ],
+     [
+      "FROM pets;",
+      "From the table `pets`. The table has three different kinds."
+     ]
+    ]
+   },
+   {
+    "title": "The order of the words",
+    "text": [
+     "The words in a query always appear in a fixed order: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, and at the end `LIMIT`. If the order is different, you get an error."
+    ],
+    "example": "SELECT name, weight FROM pets\nWHERE type = 'dog'\nORDER BY weight DESC\nLIMIT 1;",
+    "trace": [
+     [
+      "SELECT name, weight FROM pets",
+      "Shows name and weight, from the table `pets`."
+     ],
+     [
+      "WHERE type = 'dog'",
+      "Only of dogs."
+     ],
+     [
+      "ORDER BY weight DESC",
+      "Orders from the heaviest to the lightest."
+     ],
+     [
+      "LIMIT 1;",
+      "And takes only the first one: the heaviest dog."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show the names of all the animals, ordered by `name` in alphabetical order.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Bo"
+     ],
+     [
+      "Coco"
+     ],
+     [
+      "Kiwi"
+     ],
+     [
+      "Luna"
+     ],
+     [
+      "Max"
+     ],
+     [
+      "Mia"
+     ],
+     [
+      "Nala"
+     ],
+     [
+      "Rex"
+     ]
+    ],
+    "ordered": true,
+    "hint": "SELECT name FROM pets ORDER BY name;",
+    "nudge": "Add `ORDER BY` and the name of the column."
+   },
+   {
+    "desc": "Show the name and the age of the three oldest animals, from the oldest to the youngest.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Max",
+      9
+     ],
+     [
+      "Luna",
+      7
+     ],
+     [
+      "Rex",
+      5
+     ]
+    ],
+    "ordered": true,
+    "hint": "SELECT name, age FROM pets ORDER BY age DESC LIMIT 3;",
+    "nudge": "First a descending order by age, and then a limit of three rows.",
+    "whyFail": [
+     {
+      "when": "order",
+      "say": "Check that the order is descending, with `DESC`."
+     }
+    ]
+   },
+   {
+    "desc": "Show only the name of the heaviest animal.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Max"
+     ]
+    ],
+    "hint": "SELECT name FROM pets ORDER BY weight DESC LIMIT 1;",
+    "nudge": "Order by weight from big to small, and take one row."
+   },
+   {
+    "desc": "Show the `name` column under the alias `pet_name`.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Mia"
+     ],
+     [
+      "Rex"
+     ],
+     [
+      "Bo"
+     ],
+     [
+      "Luna"
+     ],
+     [
+      "Coco"
+     ],
+     [
+      "Max"
+     ],
+     [
+      "Nala"
+     ],
+     [
+      "Kiwi"
+     ]
+    ],
+    "cols": [
+     "pet_name"
+    ],
+    "hint": "SELECT name AS pet_name FROM pets;",
+    "nudge": "After the column name write `AS` and the alias."
+   },
+   {
+    "desc": "Show the kinds of animals in the table, each kind only once.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "cat"
+     ],
+     [
+      "dog"
+     ],
+     [
+      "bird"
+     ]
+    ],
+    "hint": "SELECT DISTINCT type FROM pets;",
+    "nudge": "Which word removes duplicates?"
+   },
+   {
+    "desc": "Show the name of the youngest cat.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Nala"
+     ]
+    ],
+    "hint": "SELECT name FROM pets WHERE type = 'cat' ORDER BY age LIMIT 1;",
+    "nudge": "Filter cats, order by age, and take one row. The regular order is ascending."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which query shows the ages from the biggest to the smallest?",
+    "options": [
+     "`SELECT age FROM pets ORDER BY age DESC;`",
+     "`SELECT age FROM pets ORDER BY age;`",
+     "`SELECT age FROM pets SORT age;`",
+     "`SELECT age FROM pets LIMIT age;`"
+    ],
+    "answer": 0,
+    "why": "`ORDER BY` orders, and `DESC` turns the order into descending."
+   },
+   {
+    "q": "What does `LIMIT 2` do at the end of a query?",
+    "options": [
+     "Shows only the first two rows of the result",
+     "Deletes two rows",
+     "Shows only two columns",
+     "Chooses the value `2`"
+    ],
+    "answer": 0,
+    "why": "`LIMIT` cuts the result after the number you wrote."
+   },
+   {
+    "q": "What does `DISTINCT` do?",
+    "options": [
+     "Removes duplicates, so each value appears once",
+     "Orders the result",
+     "Returns the biggest value",
+     "Deletes the table"
+    ],
+    "answer": 0,
+    "why": "`DISTINCT` shows each value only once."
+   },
+   {
+    "q": "What is the correct order of the words in a query?",
+    "options": [
+     "`SELECT`, `FROM`, `WHERE`, `ORDER BY`",
+     "`FROM`, `SELECT`, `ORDER BY`, `WHERE`",
+     "`WHERE`, `SELECT`, `FROM`, `ORDER BY`",
+     "`ORDER BY`, `SELECT`, `FROM`, `WHERE`"
+    ],
+    "answer": 0,
+    "why": "The fixed order is `SELECT`, then `FROM`, then `WHERE`, then `ORDER BY`, and at the end `LIMIT`."
+   }
+  ]
  }
 ];

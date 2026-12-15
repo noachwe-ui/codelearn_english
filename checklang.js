@@ -1,0 +1,228 @@
+// checklang.js - checks the Python and SQL courses. Run from ~/codelearn:   node checklang.js
+// It reads the files in www and runs the real answers with python3 (Python) and its built-in sqlite (SQL).
+const fs = require("fs");
+const vm = require("vm");
+const cp = require("child_process");
+const dir = process.argv[2] || "www";
+const read = function (f) { return fs.readFileSync(dir + "/" + f, "utf8"); };
+let pass = 0, fail = 0;
+function check(name, ok, extra) {
+  if (ok) { pass++; console.log("OK   " + name); }
+  else { fail++; console.log("FAIL " + name + (extra ? "\n       " + extra : "")); }
+}
+
+// ---------- 1. the files are valid JavaScript ----------
+["runners.js", "lessons13.js", "lessons14.js", "app.js", "engine.js", "units.js"].filter(function (f) { return fs.existsSync(dir + "/" + f); }).forEach(function (f) {
+  let ok = true, why = "";
+  try { new vm.Script(read(f), { filename: f }); } catch (e) { ok = false; why = e.message; }
+  check("syntax: " + f, ok, why);
+});
+
+// ---------- 2. start the app with every lesson, on a fake screen ----------
+function makeDom(html) {
+  function El(id) { this.id = id; this.children = []; this._text = ""; this.hidden = false; this.className = ""; this.disabled = false; this.value = ""; this.style = {}; this.attrs = {}; this.offsetWidth = 0; this.classList = { add: function () {}, remove: function () {} }; }
+  Object.defineProperty(El.prototype, "textContent", { get: function () { return this._text + this.children.map(function (c) { return c.textContent; }).join(""); }, set: function (v) { this._text = String(v); this.children = []; } });
+  Object.defineProperty(El.prototype, "innerHTML", { get: function () { return ""; }, set: function () { this._text = ""; this.children = []; } });
+  El.prototype.appendChild = function (c) { this.children.push(c); return c; };
+  El.prototype.setAttribute = function (k, v) { this.attrs[k] = v; };
+  El.prototype.getAttribute = function (k) { return k in this.attrs ? this.attrs[k] : null; };
+  const els = {};
+  (html.match(/id="[^"]+"/g) || []).forEach(function (m) { const id = m.slice(4, -1); els[id] = new El(id); });
+  const store = {};
+  return {
+    els: els,
+    ctx: {
+      console: console,
+      document: { getElementById: function (id) { if (!els[id]) throw new Error("missing element id: " + id); return els[id]; }, createElement: function () { return new El(""); }, createTextNode: function (t) { return { textContent: t, children: [] }; }, documentElement: new El("html") },
+      window: { matchMedia: function () { return { matches: false }; }, scrollTo: function () {} },
+      localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); } },
+    },
+  };
+}
+const html = read("index.html");
+const scripts = (html.match(/<script src="[^"]+"/g) || []).map(function (m) { return m.slice(13, -1); });
+const isEn = scripts.indexOf("course-en.js") > -1;
+check(isEn ? "index.html loads runners.js and course-en.js" : "index.html loads runners.js, lessons13.js and lessons14.js", (isEn ? ["runners.js", "course-en.js"] : ["runners.js", "lessons13.js", "lessons14.js"]).every(function (f) { return scripts.indexOf(f) > -1; }));
+const dom = makeDom(html);
+vm.createContext(dom.ctx);
+let started = true, why0 = "";
+try { scripts.forEach(function (f) { vm.runInContext(read(f), dom.ctx, { filename: f }); }); } catch (e) { started = false; why0 = e.message; }
+check("the app starts with every script, new ones included", started, why0);
+let courseList = [];
+if (started) {
+  const n = vm.runInContext("steps.length", dom.ctx);
+  const bad = [];
+  for (let i = 0; i < n; i++) { try { vm.runInContext("current = " + i + "; render();", dom.ctx); } catch (e) { bad.push(i + ": " + e.message); } }
+  check("all " + n + " screens show without an error", bad.length === 0, bad.slice(0, 4).join("; "));
+  courseList = vm.runInContext("course.filter(function (c) { return c.lang; }).map(function (c) { return c.title; })", dom.ctx);
+  check("the course has 3 Python and 3 SQL units", courseList.length === 6, JSON.stringify(courseList));
+  const langSteps = vm.runInContext("steps.filter(function (s) { return s.lang; }).length", dom.ctx);
+  const langTasks = vm.runInContext("steps.filter(function (s) { return s.lang && s.kind === 'task'; }).every(function (s) { return s.setup !== undefined || s.lang === 'python'; })", dom.ctx);
+  check("screens of the new units know their language (" + langSteps + " screens)", langSteps > 40 && langTasks);
+  const hn = vm.runInContext("typeof showHome === 'function' ? (showHome(), 'ok') : 'no showHome'", dom.ctx);
+  check("the home screen shows with the new units", hn === "ok", hn);
+}
+
+// ---------- 3. the lessons themselves ----------
+const ctx2 = dom.ctx;
+const lessons = vm.runInContext("course.filter(function (c) { return c.lang; })", ctx2);
+check("the new lessons were found in the course", lessons.length === 6, "found " + lessons.length);
+const units = vm.runInContext("[UNIT_GROUPS, UNIT_BLURBS]", ctx2);
+check("every new unit has a one-sentence description", lessons.every(function (c) { return !!units[1][c.title.slice(0, c.title.indexOf(":") + 1)]; }), lessons.map(function (c) { return c.title.slice(0, 12); }).join(", "));
+const firstKeys = [lessons[0], lessons[3]].map(function (c) { return c.title.slice(0, c.title.indexOf(":") + 1); });
+check("the two new groups are on the home screen", firstKeys.every(function (k) { return units[0].some(function (g) { return g[0] === k; }); }), firstKeys.join(", "));
+check("every lesson has pages, tasks and a quiz", lessons.every(function (c) { return c.pages.length >= 4 && c.tasks.length >= 4 && c.quiz.length >= 3; }));
+check("every quiz answer is one of its options", lessons.every(function (c) { return c.quiz.every(function (q) { return q.answer >= 0 && q.answer < q.options.length && !!q.why; }); }));
+check("every task has a hint (the solution) and a nudge", lessons.every(function (c) { return c.tasks.every(function (t) { return !!t.hint && !!t.nudge && !!t.start; }); }));
+
+// text rules: Latin letters only inside code chips, and the others from checkfixes
+const SKIP = { hint: 1, start: 1, example: 1, expected: 1, code: 1, when: 1, setup: 1, fn: 1, tests: 1, cols: 1, lang: 1, verify: 1, say: 0 };
+const texts = [];
+(function walk(v, key) {
+  if (typeof v === "string") { if (!SKIP[key]) texts.push(v); }
+  else if (Array.isArray(v) && key === "trace") v.forEach(function (row) { texts.push(row[1]); });
+  else if (Array.isArray(v)) v.forEach(function (x) { walk(x, key); });
+  else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { walk(v[k], k); });
+})(lessons, "");
+Object.keys(units[1]).forEach(function (k) { if (/^(פייתון|שאילתות|Python|Queries)/.test(k)) texts.push(units[1][k]); });
+const lint = [];
+texts.forEach(function (s) {
+  if (isEn) { if (/[\u0590-\u05ff]/.test(s)) lint.push("Hebrew left: " + s.slice(0, 50)); if ((s.match(/`/g) || []).length % 2) lint.push("unbalanced backticks: " + s.slice(0, 50)); return; }
+  if ((s.match(/`/g) || []).length % 2) lint.push("unbalanced backticks: " + s.slice(0, 50));
+  const outside = s.replace(/`[^`]*`/g, "\u0001");
+  if (/[A-Za-z]/.test(outside)) lint.push("Latin letters outside a code chip: " + s.slice(0, 60));
+  if (/ !/.test(outside)) lint.push("bare ! after a space: " + s.slice(0, 50));
+  if (/\d \d/.test(outside)) lint.push("two numbers in a row: " + s.slice(0, 50));
+  if (/\u0001\d|\d\u0001/.test(outside)) lint.push("number glued to a code chip: " + s.slice(0, 50));
+});
+check("text rules on " + texts.length + " strings of the new lessons", lint.length === 0, lint.slice(0, 6).join("\n       "));
+
+// code boxes: no Hebrew on the first or last line of a box with several lines
+const boxes = [];
+lessons.forEach(function (c) {
+  c.pages.forEach(function (p) { if (p.example) boxes.push([c.title, p.example]); });
+  c.quiz.forEach(function (q) { if (q.code) boxes.push([c.title, q.code]); });
+  c.tasks.forEach(function (t) { boxes.push([c.title, t.hint]); });
+});
+const hebrew = /[\u0590-\u05FF]/;
+const boxBad = boxes.filter(function (b) { if (isEn) return hebrew.test(b[1]); const L = b[1].replace(/\n+$/, "").split("\n"); return L.length > 1 && (hebrew.test(L[0]) || hebrew.test(L[L.length - 1])); });
+check("no code box with several lines has Hebrew on its first or last line", boxBad.length === 0, boxBad.map(function (b) { return b[0]; }).join(", "));
+
+// ---------- 4. run the real answers ----------
+const rctx = { console: console };
+vm.createContext(rctx);
+vm.runInContext(read("engine.js"), rctx);
+vm.runInContext(read("runners.js"), rctx);
+const R = vm.runInContext("({ PY_HELPER: PY_HELPER, pyOutcome: pyOutcome, sqlOutcome: sqlOutcome })", rctx);
+const jobs = [];
+lessons.forEach(function (c, ci) {
+  c.pages.forEach(function (p, pi) { if (p.example) jobs.push({ kind: "example", lang: c.lang, ci: ci, pi: pi, code: p.example, setup: c.setup || "" }); });
+  c.tasks.forEach(function (t, ti) {
+    jobs.push({ kind: "hint", lang: c.lang, ci: ci, ti: ti, code: t.hint, setup: t.setup || c.setup || "", task: { expected: t.expected, fn: t.fn, tests: t.tests, unchanged: !!t.unchanged }, verify: t.verify || null });
+    jobs.push({ kind: "start", lang: c.lang, ci: ci, ti: ti, code: t.start, setup: t.setup || c.setup || "", task: { expected: t.expected, fn: t.fn, tests: t.tests, unchanged: !!t.unchanged }, verify: t.verify || null });
+  });
+  c.quiz.forEach(function (q, qi) { if (q.code) jobs.push({ kind: "quiz", lang: c.lang, ci: ci, qi: qi, code: q.code, setup: c.setup || "" }); });
+});
+const PYRUN = [
+  "import sys, json, sqlite3",
+  "data = json.load(sys.stdin)",
+  "ns = {}",
+  "exec(data['helper'], ns)",
+  "out = []",
+  "for j in data['jobs']:",
+  "    if j['lang'] == 'python':",
+  "        if j['kind'] in ('example', 'quiz'):",
+  "            out.append(json.loads(ns['py_demo'](j['code'])))",
+  "        else:",
+  "            out.append(json.loads(ns['py_check'](j['code'], json.dumps(j['task']))))",
+  "    else:",
+  "        con = sqlite3.connect(':memory:')",
+  "        try:",
+  "            if j['setup']:",
+  "                con.executescript(j['setup'])",
+  "            cur = con.cursor()",
+  "            cur.execute(j['code'])",
+  "            if j.get('verify'):",
+  "                cur = con.cursor(); cur.execute(j['verify'])",
+  "            rows = cur.fetchall() if cur.description else None",
+  "            cols = [d[0] for d in cur.description] if cur.description else None",
+  "            out.append({'error': None, 'cols': cols, 'rows': rows})",
+  "        except Exception as e:",
+  "            out.append({'error': str(e), 'cols': None, 'rows': None})",
+  "print(json.dumps(out))",
+].join("\n");
+let results = null, pyWhy = "";
+try {
+  const r = cp.spawnSync("python3", ["-c", PYRUN], { input: JSON.stringify({ helper: R.PY_HELPER, jobs: jobs }), encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+  if (r.status === 0) results = JSON.parse(r.stdout); else pyWhy = (r.stderr || String(r.error)).slice(-300);
+} catch (e) { pyWhy = e.message; }
+check("python3 is available to run the answers", !!results, pyWhy + " (install it with: pkg install python)");
+if (results) {
+  const bad = { example: [], hint: [], start: [], quiz: [] };
+  jobs.forEach(function (j, i) {
+    const r = results[i];
+    const label = lessons[j.ci].title.slice(0, 14) + (j.ti !== undefined ? " task " + (j.ti + 1) : j.pi !== undefined ? " page " + (j.pi + 1) : " question " + (j.qi + 1));
+    if (j.kind === "example") {
+      if (j.lang === "python" ? !!r.error : !!r.error) bad.example.push(label + (r.error ? ": " + JSON.stringify(r.error) : ""));
+      return;
+    }
+    if (j.kind === "quiz") {
+      const q = lessons[j.ci].quiz[j.qi];
+      const right = q.options[q.answer];
+      const lines = String(r.text).replace(/\n$/, "").split("\n").filter(Boolean);
+      const wrongOnes = q.options.filter(function (o, k) { return k !== q.answer; });
+      const ok = !r.error ? lines.every(function (l) { return right.indexOf(l) > -1; }) && !wrongOnes.some(function (o) { return lines.every(function (l) { return o.indexOf("`" + l + "`") > -1; }) && o.indexOf("`") === 0 && o.replace(/`[^`]*`/, "").trim() === ""; }) : /שגיאה|error/i.test(right);
+      if (!ok) bad.quiz.push(label + ": printed " + JSON.stringify(r.text) + " but the marked answer is " + right);
+      return;
+    }
+    const task = lessons[j.ci].tasks[j.ti];
+    let outcome;
+    if (j.lang === "python") outcome = R.pyOutcome(task, r);
+    else {
+      let set = r.rows && r.cols ? { columns: r.cols, values: r.rows } : null;
+      if (!r.error && !set && /^\s*(select|with)\b/i.test(j.verify || j.code)) set = { columns: [], values: [] };
+      outcome = r.error ? { ok: false } : R.sqlOutcome(task, set);
+    }
+    if (j.kind === "hint" && !outcome.ok) bad.hint.push(label + ": " + (outcome.message || "") + " " + (outcome.output || "").slice(0, 80));
+    if (j.kind === "start" && outcome.ok) bad.start.push(label);
+  });
+  check("every example runs without an error (" + jobs.filter(function (j) { return j.kind === "example"; }).length + " examples)", bad.example.length === 0, bad.example.join("; "));
+  check("every task hint solves its task (" + jobs.filter(function (j) { return j.kind === "hint"; }).length + " tasks)", bad.hint.length === 0, bad.hint.join("\n       "));
+  check("no untouched starting code passes", bad.start.length === 0, bad.start.join("; "));
+  check("every what-is-printed question: the marked answer is what the code prints", bad.quiz.length === 0, bad.quiz.join("\n       "));
+}
+
+// ---------- 5. the checkers catch wrong answers ----------
+if (results) {
+  const py = function (code, task) {
+    const r = cp.spawnSync("python3", ["-c", "import sys,json\nns={}\nexec(sys.stdin.readline().strip() and json.loads(sys.stdin.readline()) if False else '', ns)\n"], { encoding: "utf8" });
+    return r;
+  };
+  const t = JSON.stringify({ helper: R.PY_HELPER });
+  const mini = cp.spawnSync("python3", ["-c", [
+    "import sys, json",
+    "d = json.load(sys.stdin)",
+    "ns = {}",
+    "exec(d['helper'], ns)",
+    "print(json.dumps([json.loads(ns['py_check'](c, json.dumps(t))) for c, t in d['cases']]))",
+  ].join("\n")], {
+    input: JSON.stringify({ helper: R.PY_HELPER, cases: [
+      ["def f(a):\n    return a + 1", { fn: "f", tests: [[[1], 2], [[5], 6]] }],
+      ["def f(a):\n    a.append(1)\n    return a", { fn: "f", tests: [[[[1]], [1, 1]]], unchanged: true }],
+      ["def f(a):\n    while True:\n        pass", { fn: "f", tests: [[[1], 1]] }],
+      ["x = 1\nprint(", { expected: "1" }],
+      ["print(1)", { expected: "1" }],
+      ["def g(a):\n    return a", { fn: "f", tests: [[[1], 1]] }],
+      ["def f(a):\n    return True", { fn: "f", tests: [[[1], 1]] }],
+    ] }), encoding: "utf8",
+  });
+  const out = JSON.parse(mini.stdout);
+  check("python checker: a correct function passes", out[0].status === "pass");
+  check("python checker: a function that changes its input fails with the unchanged rule", out[1].mutated === true);
+  check("python checker: a loop that never ends is stopped", out[2].status === "error" && out[2].error.type === "LoopStop");
+  check("python checker: a syntax error is reported", out[3].status === "error" && out[3].error.type === "SyntaxError");
+  check("python checker: a missing function is reported", out[5].status === "missing");
+  check("python checker: True is not the number 1", out[6].status === "fail");
+}
+
+console.log("\n" + pass + " checks passed, " + fail + " failed.");

@@ -11,6 +11,8 @@ const UNIT_GROUPS = [
   ['Debugging workshop', 'Workshop, final project and exam'],
   ['Website 1:', 'Web pages: HTML and CSS'],
   ['AI 1:', 'Working with artificial intelligence'],
+  ['Python 1:', 'Python: the second language'],
+  ['Queries 1:', 'Databases: the SQL language'],
 ];
 const UNIT_BLURBS = {
   'Welcome': 'By the end of this unit you will understand what code is, how a computer understands it, and what the different languages do.',
@@ -59,5 +61,11 @@ const UNIT_BLURBS = {
   'AI 5:': 'By the end of this unit you will recognize when an `AI` tool invents a command or an explanation, and know how to check it.',
   'AI 6:': 'By the end of this unit you will know what not to send to an `AI` tool and how to protect your privacy.',
   'AI 7:': 'By the end of this unit you will find and fix several mistakes in a program written by an `AI` tool.',
+  'Python 1:': 'By the end of this unit you will be able to print with `print`, calculate, write comments and read an error message.',
+  'Python 2:': 'By the end of this unit you will be able to create variables in Python, calculate and put values inside text.',
+  'Python 3:': 'By the end of this unit you will be able to decide with `if`, `elif` and `else`, and write a first function with `def`.',
+  'Queries 1:': 'By the end of this unit you will know what a database is, and write a `SQL` query that shows columns from a table.',
+  'Queries 2:': 'By the end of this unit you will be able to filter rows by a condition with `WHERE`, `AND` and `OR`.',
+  'Queries 3:': 'By the end of this unit you will be able to order results, limit how many there are and remove duplicates.',
   'Well done': 'A summary of the course, and what you can do now.',
 };

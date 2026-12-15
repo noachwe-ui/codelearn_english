@@ -22,7 +22,7 @@ const issues = [];
 course.forEach(function (c) {
   (c.pages || []).forEach(function (p, i) {
     if (p.example) {
-      const r = ctx.execute(p.example);
+      const r = c.lang ? { error: null } : ctx.execute(p.example);
       if (r.error && !p.error && !p.expectError && !c.html) issues.push(c.title + " page " + (i + 1) + ": example gives an error");
       if (!p.trace && c.v2 && !c.html) issues.push(c.title + " page " + (i + 1) + ": example without a trace");
     }
@@ -35,6 +35,7 @@ course.forEach(function (c) {
     const tag = c.title + " task " + (i + 1);
     if (!t.nudge) tIssues.push(tag + ": no nudge");
     if (!t.hint) { tIssues.push(tag + ": no hint"); return; }
+    if (c.lang) return;
     const prefix = "";
     const okHint = [t.hint, (t.start || "") + "\n" + t.hint].some(function (code) { return ctx.checkTask(t, code).ok; });
     if (!okHint) tIssues.push(tag + ": the hint does not solve the task");

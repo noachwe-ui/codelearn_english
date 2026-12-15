@@ -330,6 +330,7 @@ function render() {
   }
   $("exreset").hidden = !editable;
   $("demo").hidden = !(isExplain && s.example);
+  if (s.lang && typeof preloadLang === "function") preloadLang(s.lang);
   $("demo").textContent = isExplain && s.html ? "Show result" : "Run example";
   const isHtmlTask = isTask && !!s.task.html;
   const isCoach = isTask && !!s.task.coach;
@@ -429,7 +430,35 @@ $("exreset").onclick = function () {
   if (steps[current].html) showPreview(null);
   updateFeedback();
 };
+async function runLangDemo() {
+  const s = steps[current];
+  const at = current;
+  fillRich($("result"), LOADING_TEXT);
+  $("result").className = "";
+  updateFeedback();
+  const r = await demoLang(s.lang, exampleCode(), s.setup);
+  if (at !== current) return;
+  $("output").textContent = r.text;
+  if (r.message) { fillRich($("result"), r.message); $("result").className = "bad"; }
+  else { $("result").textContent = ""; $("result").className = ""; }
+  updateFeedback();
+}
+async function runLangTask() {
+  const s = steps[current];
+  const at = current;
+  fillRich($("result"), LOADING_TEXT);
+  $("result").className = "";
+  updateFeedback();
+  const r = await checkLang(s.task, $("code").value, s.lang, s.setup);
+  if (r.ok) markProgress("tasks", s.key);
+  if (at !== current) return;
+  $("output").textContent = r.output;
+  fillRich($("result"), r.message);
+  $("result").className = r.ok ? "ok" : "bad";
+  updateFeedback();
+}
 $("demo").onclick = function () {
+  if (steps[current].lang) { runLangDemo(); return; }
   if (steps[current].html) { showPreview(exampleCode()); return; }
   const r = execute(exampleCode());
   $("output").textContent = r.text;
@@ -443,6 +472,7 @@ $("demo").onclick = function () {
   updateFeedback();
 };
 $("run").onclick = function () {
+  if (steps[current].lang) { runLangTask(); return; }
   if (steps[current].task.html) showPreview($("code").value);
   const r = checkTask(steps[current].task, $("code").value);
   $("output").textContent = r.output;
