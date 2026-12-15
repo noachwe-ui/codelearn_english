@@ -14229,6 +14229,1306 @@ const course = [
   ]
  },
  {
+  "title": "Python 4: Lists",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "A list: several values together",
+    "text": [
+     "A list is one variable that holds many values in order. You write it between square brackets, and separate the values with commas.",
+     "If you learned `JavaScript`, this is familiar: a list in Python is like an array. When you print a list, Python shows it with the brackets and the quotation marks."
+    ],
+    "example": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits)",
+    "trace": [
+     [
+      "fruits = [...]",
+      "A list with three values is created, and it is saved under the name `fruits`."
+     ],
+     [
+      "print(fruits)",
+      "Prints the whole list, including the square brackets and the commas."
+     ]
+    ],
+    "tip": "You write an empty list like this: `[]`."
+   },
+   {
+    "title": "A position in a list",
+    "text": [
+     "Every value in a list has a position number. Counting starts from `0`, not from `1`. To reach a value, write the name of the list and the position in square brackets.",
+     "You can also count from the end: `-1` is the last value, and `-2` is the one before last."
+    ],
+    "example": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])\nprint(fruits[2])\nprint(fruits[-1])",
+    "trace": [
+     [
+      "print(fruits[0])",
+      "The first position is `0`, so `apple` is printed."
+     ],
+     [
+      "print(fruits[2])",
+      "The third position is `2`, so `cherry` is printed."
+     ],
+     [
+      "print(fruits[-1])",
+      "Position `-1` is the last value, so again `cherry`."
+     ]
+    ],
+    "warn": "Asking for a position that is not in the list, like `fruits[5]` in a list of three values, causes an error."
+   },
+   {
+    "title": "Adding, removing and changing",
+    "text": [
+     "The operation `append` adds a value at the end of the list. The operation `remove` removes a value by its name. You can also change an existing value by giving it a new place.",
+     "These operations change the list itself, so there is no need to save the result in a new variable."
+    ],
+    "example": "nums = [10, 20, 30]\nnums.append(40)\nnums.remove(20)\nnums[0] = 5\nprint(nums)",
+    "trace": [
+     [
+      "nums.append(40)",
+      "Adds `40` at the end: `[10, 20, 30, 40]`."
+     ],
+     [
+      "nums.remove(20)",
+      "Removes the value `20`: `[10, 30, 40]`."
+     ],
+     [
+      "nums[0] = 5",
+      "Replaces the value at position `0`: `[5, 30, 40]`."
+     ],
+     [
+      "print(nums)",
+      "Prints the final list."
+     ]
+    ]
+   },
+   {
+    "title": "How many values, and whether there is one",
+    "text": [
+     "The function `len` returns how many values there are in a list. The word `in` checks whether a value is in a list, and gives `True` or `False`."
+    ],
+    "example": "pets = [\"cat\", \"dog\", \"bird\"]\nprint(len(pets))\nprint(\"dog\" in pets)\nprint(\"fish\" in pets)",
+    "trace": [
+     [
+      "print(len(pets))",
+      "There are three values in the list, so `3` is printed."
+     ],
+     [
+      "print(\"dog\" in pets)",
+      "`dog` is in the list, so `True`."
+     ],
+     [
+      "print(\"fish\" in pets)",
+      "`fish` is not in the list, so `False`."
+     ]
+    ],
+    "tip": "The same `len` also works on text. We will see that later."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "The list `nums` already exists. Print the second value in the list.",
+    "start": "nums = [10, 20, 30, 40]\n",
+    "expected": "20",
+    "hint": "nums = [10, 20, 30, 40]\nprint(nums[1])",
+    "nudge": "Counting starts from `0`. Which position is the second value?"
+   },
+   {
+    "desc": "Add `\"blue\"` to the end of the list `colors`, and print the list.",
+    "start": "colors = [\"red\", \"green\"]\n",
+    "expected": "['red', 'green', 'blue']",
+    "hint": "colors = [\"red\", \"green\"]\ncolors.append(\"blue\")\nprint(colors)",
+    "nudge": "The operation that adds a value to the end of a list is written after a dot, after the name of the list."
+   },
+   {
+    "desc": "Print how many values there are in the list `pets`.",
+    "start": "pets = [\"cat\", \"dog\", \"bird\", \"fish\"]\n",
+    "expected": "4",
+    "hint": "pets = [\"cat\", \"dog\", \"bird\", \"fish\"]\nprint(len(pets))",
+    "nudge": "Which function counts values?"
+   },
+   {
+    "desc": "Write a function `last_item` that receives a list and returns the last value in it.",
+    "start": "def last_item(items):\n    \n",
+    "fn": "last_item",
+    "tests": [
+     [
+      [
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      3
+     ],
+     [
+      [
+       [
+        "a",
+        "b"
+       ]
+      ],
+      "b"
+     ],
+     [
+      [
+       [
+        7
+       ]
+      ],
+      7
+     ]
+    ],
+    "hint": "def last_item(items):\n    return items[-1]",
+    "nudge": "Which position stands for the last value, without knowing the length of the list?"
+   },
+   {
+    "desc": "Write a function `has_item` that receives a list and a value, and returns `True` if the value is in the list, and otherwise `False`.",
+    "start": "def has_item(items, item):\n    \n",
+    "fn": "has_item",
+    "tests": [
+     [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       2
+      ],
+      true
+     ],
+     [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       5
+      ],
+      false
+     ],
+     [
+      [
+       [
+        "a"
+       ],
+       "a"
+      ],
+      true
+     ],
+     [
+      [
+       [],
+       1
+      ],
+      false
+     ]
+    ],
+    "hint": "def has_item(items, item):\n    return item in items",
+    "nudge": "The word `in` already gives `True` or `False`."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "nums = [4, 5, 6]\nprint(nums[0])",
+    "options": [
+     "`4`",
+     "`5`",
+     "`6`",
+     "Error"
+    ],
+    "answer": 0,
+    "why": "Counting starts from `0`, so position `0` is the first value, `4`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "nums = [1, 2]\nnums.append(3)\nprint(len(nums))",
+    "options": [
+     "`2`",
+     "`3`",
+     "`[1, 2, 3]`",
+     "`1`"
+    ],
+    "answer": 1,
+    "why": "After `append` there are three values in the list, and the function `len` counts them."
+   },
+   {
+    "q": "What is printed?",
+    "code": "letters = [\"a\", \"b\", \"c\"]\nprint(letters[-1])",
+    "options": [
+     "`a`",
+     "`b`",
+     "`c`",
+     "Error"
+    ],
+    "answer": 2,
+    "why": "Position `-1` is the last value in the list, `c`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "pets = [\"cat\", \"dog\"]\nprint(\"bird\" in pets)",
+    "options": [
+     "`True`",
+     "`False`",
+     "`bird`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "`bird` is not in the list, so the result is `False`."
+   }
+  ]
+ },
+ {
+  "title": "Python 5: The `for` loop",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Repeating an action",
+    "text": [
+     "A loop is a way to repeat code several times without writing it again. The `for` loop goes over values one after the other, and in every round it runs the indented lines below it.",
+     "As with `if`, a colon comes after the `for` line, and the lines that repeat are indented inward."
+    ],
+    "example": "for i in range(3):\n    print(\"Hello\")",
+    "trace": [
+     [
+      "for i in range(3):",
+      "The loop will run three times. In every round `i` gets a different value: `0`, then `1`, then `2`."
+     ],
+     [
+      "    print(\"Hello\")",
+      "The indented line runs in every round, so `Hello` is printed three times."
+     ]
+    ]
+   },
+   {
+    "title": "`range`: numbers in order",
+    "text": [
+     "The function `range` creates a sequence of numbers. `range(5)` gives `0` up to `4`, meaning five numbers, and the last number is not included.",
+     "With two numbers, `range(1, 6)`, the sequence starts at the first and ends before the second: `1` up to `5`."
+    ],
+    "example": "for n in range(1, 4):\n    print(n)",
+    "trace": [
+     [
+      "for n in range(1, 4):",
+      "The sequence is `1`, `2`, `3`. The number `4` is not included."
+     ],
+     [
+      "    print(n)",
+      "In every round the current value of `n` is printed."
+     ]
+    ],
+    "tip": "To get the numbers from `1` to `10`, you write `range(1, 11)`."
+   },
+   {
+    "title": "Going over a list",
+    "text": [
+     "You can go over every value in a list directly, without position numbers. In every round the variable of the loop holds one value from the list."
+    ],
+    "example": "pets = [\"cat\", \"dog\", \"bird\"]\nfor pet in pets:\n    print(pet)",
+    "trace": [
+     [
+      "for pet in pets:",
+      "In the first round `pet` is `cat`, in the second `dog`, and in the third `bird`."
+     ],
+     [
+      "    print(pet)",
+      "Prints the current value, so every value is printed on its own line."
+     ]
+    ]
+   },
+   {
+    "title": "Building up a result",
+    "text": [
+     "To calculate a sum, you make a variable that starts at `0`, and in every round you add a value to it. The sign `+=` is a shortcut: `total += n` is the same as `total = total + n`."
+    ],
+    "example": "total = 0\nfor n in [3, 5, 2]:\n    total += n\nprint(total)",
+    "trace": [
+     [
+      "total = 0",
+      "The sum starts at `0`."
+     ],
+     [
+      "for n in [3, 5, 2]:",
+      "We go over the values one after the other."
+     ],
+     [
+      "    total += n",
+      "In every round we add `n` to the sum: `3`, then `8`, then `10`."
+     ],
+     [
+      "print(total)",
+      "After the loop we print the result, `10`."
+     ]
+    ],
+    "warn": "A print inside the loop prints in every round. To print only the final result, you write `print` outside the loop, without indentation."
+   },
+   {
+    "title": "A loop with a condition",
+    "text": [
+     "You can put an `if` inside a loop, to do something only with some of the values. This is how you count, for example, how many even numbers there are. A number is even if its remainder when divided by `2` is `0`."
+    ],
+    "example": "count = 0\nfor n in [1, 2, 3, 4]:\n    if n % 2 == 0:\n        count += 1\nprint(count)",
+    "trace": [
+     [
+      "if n % 2 == 0:",
+      "We check whether `n` is even. This is true for `2` and for `4`."
+     ],
+     [
+      "        count += 1",
+      "This line is indented twice, because it is inside the `if` that is inside the loop. It runs only when the condition is true."
+     ],
+     [
+      "print(count)",
+      "`2` is printed, the number of even values."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Print the numbers from `1` to `5`, each number on its own line, using a loop.",
+    "start": "# write your code here\n",
+    "expected": "1\n2\n3\n4\n5",
+    "hint": "for n in range(1, 6):\n    print(n)",
+    "nudge": "The sequence `range(1, 6)` ends before `6`."
+   },
+   {
+    "desc": "Go over the list `words` with a loop and print every value on its own line.",
+    "start": "words = [\"red\", \"green\", \"blue\"]\n",
+    "expected": "red\ngreen\nblue",
+    "hint": "words = [\"red\", \"green\", \"blue\"]\nfor word in words:\n    print(word)",
+    "nudge": "In every round the variable of the loop holds one value from the list. Print it."
+   },
+   {
+    "desc": "Calculate the sum of the numbers from `1` to `10` with a loop, and print it only once, at the end.",
+    "start": "total = 0\n",
+    "expected": "55",
+    "hint": "total = 0\nfor n in range(1, 11):\n    total += n\nprint(total)",
+    "nudge": "Add `n` to the sum inside the loop, and print outside the loop."
+   },
+   {
+    "desc": "Write a function `total` that receives a list of numbers and returns their sum. Do not use `sum`.",
+    "start": "def total(nums):\n    \n",
+    "fn": "total",
+    "tests": [
+     [
+      [
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      6
+     ],
+     [
+      [
+       [
+        10
+       ]
+      ],
+      10
+     ],
+     [
+      [
+       []
+      ],
+      0
+     ],
+     [
+      [
+       [
+        5,
+        -2
+       ]
+      ],
+      3
+     ]
+    ],
+    "hint": "def total(nums):\n    result = 0\n    for n in nums:\n        result += n\n    return result",
+    "nudge": "Start from `0`, add every value in a loop, and at the end return the result."
+   },
+   {
+    "desc": "Write a function `count_even` that receives a list of numbers and returns how many of them are even.",
+    "start": "def count_even(nums):\n    \n",
+    "fn": "count_even",
+    "tests": [
+     [
+      [
+       [
+        2,
+        4,
+        5
+       ]
+      ],
+      2
+     ],
+     [
+      [
+       [
+        1,
+        3
+       ]
+      ],
+      0
+     ],
+     [
+      [
+       []
+      ],
+      0
+     ],
+     [
+      [
+       [
+        6
+       ]
+      ],
+      1
+     ]
+    ],
+    "hint": "def count_even(nums):\n    count = 0\n    for n in nums:\n        if n % 2 == 0:\n            count += 1\n    return count",
+    "nudge": "In every round use `if` to check whether the remainder when divided by `2` is `0`."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How many times will the word `Hi` be printed?",
+    "code": "for i in range(4):\n    print(\"Hi\")",
+    "options": [
+     "Once",
+     "Four times",
+     "Five times",
+     "Never"
+    ],
+    "answer": 1,
+    "why": "The sequence `range(4)` gives four numbers: `0`, `1`, `2`, `3`. So the loop runs four times."
+   },
+   {
+    "q": "What is printed?",
+    "code": "for n in range(2, 5):\n    print(n)",
+    "options": [
+     "`2`, `3`, `4`, `5`",
+     "`2`, `3`, `4`",
+     "`3`, `4`, `5`",
+     "`2`, `5`"
+    ],
+    "answer": 1,
+    "why": "The sequence starts at `2` and ends before `5`, so `2`, `3` and `4` are printed."
+   },
+   {
+    "q": "What is printed?",
+    "code": "total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)",
+    "options": [
+     "`3`",
+     "`6`",
+     "`1`",
+     "`123`"
+    ],
+    "answer": 1,
+    "why": "The sum grows in every round: `1`, then `3`, then `6`. The print is outside the loop, so only `6` is printed."
+   },
+   {
+    "q": "What is printed?",
+    "code": "for n in [1, 2, 3, 4]:\n    if n > 2:\n        print(n)",
+    "options": [
+     "`1`, `2`",
+     "`3`, `4`",
+     "`2`, `3`",
+     "`4`"
+    ],
+    "answer": 1,
+    "why": "The print happens only when the condition `n > 2` is true, that is for `3` and for `4`."
+   }
+  ]
+ },
+ {
+  "title": "Python 6: The `while` loop",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Repeating as long as the condition is true",
+    "text": [
+     "The `while` loop repeats the indented lines again and again, as long as the condition is true. It fits when you do not know in advance how many rounds there will be.",
+     "In every round the condition is checked again. When it becomes false, the loop ends and the code continues after it."
+    ],
+    "example": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go\")",
+    "trace": [
+     [
+      "while count > 0:",
+      "As long as `count` is greater than `0`, the loop continues."
+     ],
+     [
+      "    print(count)",
+      "Prints the current value: `3`, then `2`, then `1`."
+     ],
+     [
+      "    count -= 1",
+      "Reduces `count` by `1`. Without this line the condition would never become false."
+     ],
+     [
+      "print(\"Go\")",
+      "When `count` reaches `0`, the loop ends and `Go` is printed."
+     ]
+    ]
+   },
+   {
+    "title": "Not getting stuck",
+    "text": [
+     "A loop whose condition stays true forever never ends, and the program gets stuck. To prevent this, check that something changes in every round, and that the condition will eventually become false.",
+     "Here, if a loop does not end, the app stops it and explains what happened."
+    ],
+    "example": "n = 1\nwhile n < 50:\n    n = n * 2\nprint(n)",
+    "trace": [
+     [
+      "n = 1",
+      "Starts at `1`."
+     ],
+     [
+      "while n < 50:",
+      "As long as `n` is smaller than `50`."
+     ],
+     [
+      "    n = n * 2",
+      "Every round doubles: `2`, `4`, `8`, `16`, `32`, `64`."
+     ],
+     [
+      "print(n)",
+      "When `n` reaches `64` the condition is false, and the loop ends. `64` is printed."
+     ]
+    ],
+    "warn": "Did you forget to change the variable in the condition? The loop will not end."
+   },
+   {
+    "title": "`break`: stopping in the middle",
+    "text": [
+     "The command `break` stops the loop immediately, even if the condition is still true. It is useful when you find what you were looking for and there is no point in continuing."
+    ],
+    "example": "for n in [3, 8, 5, 10]:\n    if n > 6:\n        print(n)\n        break",
+    "trace": [
+     [
+      "if n > 6:",
+      "We check whether the number is greater than `6`. For `3` no, and for `8` yes."
+     ],
+     [
+      "        print(n)",
+      "Prints `8`."
+     ],
+     [
+      "        break",
+      "Stops the loop. The values `5` and `10` are no longer checked."
+     ]
+    ],
+    "tip": "The `break` works both in a `for` loop and in a `while` loop."
+   },
+   {
+    "title": "When `for` and when `while`",
+    "text": [
+     "When you know what you are going over, a list or a fixed number of times, you use `for`. When you repeat until something happens, and you do not know how many rounds it will take, you use `while`."
+    ],
+    "tip": "Every `for` loop can also be written as a `while`, but usually `for` is shorter and clearer."
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Print a countdown from `3` to `1`, each number on its own line, using `while`.",
+    "start": "count = 3\n",
+    "expected": "3\n2\n1",
+    "hint": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1",
+    "nudge": "Do not forget to reduce `count` inside the loop."
+   },
+   {
+    "desc": "The variable `n` starts at `1`. Multiply it by `2` again and again as long as it is smaller than `100`, and print the final result.",
+    "start": "n = 1\n",
+    "expected": "128",
+    "hint": "n = 1\nwhile n < 100:\n    n = n * 2\nprint(n)",
+    "nudge": "The condition is `n < 100`. The print is outside the loop."
+   },
+   {
+    "desc": "Write a function `count_digits` that receives a positive whole number and returns how many digits it has. Hint: dividing by `10` without a remainder removes one digit.",
+    "start": "def count_digits(n):\n    \n",
+    "fn": "count_digits",
+    "tests": [
+     [
+      [
+       7
+      ],
+      1
+     ],
+     [
+      [
+       123
+      ],
+      3
+     ],
+     [
+      [
+       1000
+      ],
+      4
+     ],
+     [
+      [
+       99
+      ],
+      2
+     ]
+    ],
+    "hint": "def count_digits(n):\n    count = 0\n    while n > 0:\n        n = n // 10\n        count += 1\n    return count",
+    "nudge": "As long as `n` is greater than `0`: add `1` to the count, and divide `n` by `10` without a remainder."
+   },
+   {
+    "desc": "Write a function `first_square_over` that receives a number `limit` and returns the first square (`1`, `4`, `9`, `16`...) that is greater than `limit`.",
+    "start": "def first_square_over(limit):\n    \n",
+    "fn": "first_square_over",
+    "tests": [
+     [
+      [
+       10
+      ],
+      16
+     ],
+     [
+      [
+       50
+      ],
+      64
+     ],
+     [
+      [
+       0
+      ],
+      1
+     ],
+     [
+      [
+       16
+      ],
+      25
+     ]
+    ],
+    "hint": "def first_square_over(limit):\n    i = 1\n    while i * i <= limit:\n        i += 1\n    return i * i",
+    "nudge": "Increase `i` as long as `i * i` is still not greater than `limit`."
+   },
+   {
+    "desc": "Write a function `sum_until_negative` that receives a list of numbers and returns the sum of the numbers up to the first negative number, not including it. If there is no negative number, the sum is of all of them.",
+    "start": "def sum_until_negative(nums):\n    \n",
+    "fn": "sum_until_negative",
+    "tests": [
+     [
+      [
+       [
+        1,
+        2,
+        -1,
+        5
+       ]
+      ],
+      3
+     ],
+     [
+      [
+       [
+        4,
+        4
+       ]
+      ],
+      8
+     ],
+     [
+      [
+       [
+        -1,
+        3
+       ]
+      ],
+      0
+     ],
+     [
+      [
+       []
+      ],
+      0
+     ]
+    ],
+    "hint": "def sum_until_negative(nums):\n    total = 0\n    for n in nums:\n        if n < 0:\n            break\n        total += n\n    return total",
+    "nudge": "Go over the list, and stop with `break` when you reach a negative number."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "n = 0\nwhile n < 3:\n    n += 1\nprint(n)",
+    "options": [
+     "`0`",
+     "`2`",
+     "`3`",
+     "`4`"
+    ],
+    "answer": 2,
+    "why": "The loop runs as long as `n` is smaller than `3`, and ends when `n` reaches `3`. Then `3` is printed."
+   },
+   {
+    "q": "What will happen in this code?",
+    "code": "x = 1\nwhile x > 0:\n    print(x)",
+    "options": [
+     "`1` will be printed once",
+     "The loop will not end",
+     "There will be a spelling error",
+     "Nothing will be printed"
+    ],
+    "answer": 1,
+    "why": "The value of `x` does not change inside the loop, so the condition stays true forever, and the loop does not end."
+   },
+   {
+    "q": "What is printed?",
+    "code": "for n in [1, 5, 2]:\n    if n == 5:\n        break\n    print(n)",
+    "options": [
+     "`1`",
+     "`1`, `5`",
+     "`1`, `2`",
+     "`1`, `5`, `2`"
+    ],
+    "answer": 0,
+    "why": "At the value `5` the `break` runs before the print, and the loop stops. Only `1` is printed."
+   },
+   {
+    "q": "In which loop is it suitable to go over all the values in a list?",
+    "options": [
+     "`for`",
+     "`while`, because there is no choice",
+     "Both are wrong",
+     "`break`"
+    ],
+    "answer": 0,
+    "why": "When you know what you are going over, a `for` loop is shorter and safer."
+   }
+  ]
+ },
+ {
+  "title": "Python 7: Text",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Length and position in text",
+    "text": [
+     "Text is a sequence of letters, and you can treat it like a list. The function `len` gives the number of characters, and square brackets give a character by position. Here too counting starts from `0`.",
+     "Spaces and signs count as characters."
+    ],
+    "example": "word = \"Python\"\nprint(len(word))\nprint(word[0])\nprint(word[-1])",
+    "trace": [
+     [
+      "print(len(word))",
+      "The text has six letters, so `6`."
+     ],
+     [
+      "print(word[0])",
+      "The first character: `P`."
+     ],
+     [
+      "print(word[-1])",
+      "The last character: `n`."
+     ]
+    ]
+   },
+   {
+    "title": "Operations on text",
+    "text": [
+     "Text has ready-made operations, which you write after a dot. `upper` turns to capital letters, `lower` to small letters, and `replace` replaces part of the text.",
+     "These operations do not change the original text. They return new text, so you print it or save it in a variable."
+    ],
+    "example": "text = \"Hello World\"\nprint(text.upper())\nprint(text.lower())\nprint(text.replace(\"World\", \"Python\"))",
+    "trace": [
+     [
+      "text.upper()",
+      "All the letters are capital: `HELLO WORLD`."
+     ],
+     [
+      "text.lower()",
+      "All the letters are small: `hello world`."
+     ],
+     [
+      "text.replace(\"World\", \"Python\")",
+      "Replaces `World` with `Python`: `Hello Python`."
+     ]
+    ],
+    "warn": "On the line `text.upper()` alone, without `print` and without a variable, the result is lost."
+   },
+   {
+    "title": "Splitting into a list",
+    "text": [
+     "The operation `split` splits text into a list of parts. With nothing in the parentheses it splits by spaces, so it is suitable for counting words."
+    ],
+    "example": "sentence = \"I love Python\"\nwords = sentence.split()\nprint(words)\nprint(len(words))",
+    "trace": [
+     [
+      "sentence.split()",
+      "Splits by spaces: `[\"I\", \"love\", \"Python\"]`."
+     ],
+     [
+      "print(words)",
+      "Prints the list of the three words."
+     ],
+     [
+      "print(len(words))",
+      "The number of words: `3`."
+     ]
+    ]
+   },
+   {
+    "title": "Going over letters",
+    "text": [
+     "You can go over all the characters in a text with a loop, like over a list. In every round the variable holds one character."
+    ],
+    "example": "count = 0\nfor ch in \"banana\":\n    if ch == \"a\":\n        count += 1\nprint(count)",
+    "trace": [
+     [
+      "for ch in \"banana\":",
+      "In every round `ch` is one letter: `b`, `a`, `n`, `a`, `n`, `a`."
+     ],
+     [
+      "    if ch == \"a\":",
+      "We check whether the letter is `a`. This is true in three rounds."
+     ],
+     [
+      "print(count)",
+      "`3` is printed, the number of `a` in the text."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Print the number of characters in the text in the variable `phrase`.",
+    "start": "phrase = \"Python programming\"\n",
+    "expected": "18",
+    "hint": "phrase = \"Python programming\"\nprint(len(phrase))",
+    "nudge": "The function `len` also works on text."
+   },
+   {
+    "desc": "Print the text in the variable `greeting` in capital letters.",
+    "start": "greeting = \"hello world\"\n",
+    "expected": "HELLO WORLD",
+    "hint": "greeting = \"hello world\"\nprint(greeting.upper())",
+    "nudge": "The operation is written after a dot, followed by parentheses."
+   },
+   {
+    "desc": "The variable `sentence` holds a sentence. Print it after replacing the word `cats` with the word `dogs`.",
+    "start": "sentence = \"I like cats\"\n",
+    "expected": "I like dogs",
+    "hint": "sentence = \"I like cats\"\nprint(sentence.replace(\"cats\", \"dogs\"))",
+    "nudge": "The operation `replace` receives two values: what to replace and with what."
+   },
+   {
+    "desc": "Write a function `first_and_last` that receives text and returns text made of its first letter and its last letter.",
+    "start": "def first_and_last(text):\n    \n",
+    "fn": "first_and_last",
+    "tests": [
+     [
+      [
+       "hello"
+      ],
+      "ho"
+     ],
+     [
+      [
+       "a"
+      ],
+      "aa"
+     ],
+     [
+      [
+       "Python"
+      ],
+      "Pn"
+     ]
+    ],
+    "hint": "def first_and_last(text):\n    return text[0] + text[-1]",
+    "nudge": "Join the character at position `0` with the character at position `-1`."
+   },
+   {
+    "desc": "Write a function `count_letter` that receives text and a letter, and returns how many times the letter appears in the text.",
+    "start": "def count_letter(text, letter):\n    \n",
+    "fn": "count_letter",
+    "tests": [
+     [
+      [
+       "banana",
+       "a"
+      ],
+      3
+     ],
+     [
+      [
+       "hello",
+       "z"
+      ],
+      0
+     ],
+     [
+      [
+       "mississippi",
+       "s"
+      ],
+      4
+     ],
+     [
+      [
+       "",
+       "a"
+      ],
+      0
+     ]
+    ],
+    "hint": "def count_letter(text, letter):\n    count = 0\n    for ch in text:\n        if ch == letter:\n            count += 1\n    return count",
+    "nudge": "Go over the characters in a loop, and add `1` to the count when the character equals the letter."
+   },
+   {
+    "desc": "Write a function `count_words` that receives a sentence and returns how many words it has.",
+    "start": "def count_words(sentence):\n    \n",
+    "fn": "count_words",
+    "tests": [
+     [
+      [
+       "I love python"
+      ],
+      3
+     ],
+     [
+      [
+       "one"
+      ],
+      1
+     ],
+     [
+      [
+       "a b c d"
+      ],
+      4
+     ]
+    ],
+    "hint": "def count_words(sentence):\n    return len(sentence.split())",
+    "nudge": "Split the sentence into a list of words, and count it."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "print(len(\"hi there\"))",
+    "options": [
+     "`7`",
+     "`8`",
+     "`2`",
+     "`9`"
+    ],
+    "answer": 1,
+    "why": "The space is also counted as a character. There are two letters, a space and five letters, eight characters in all."
+   },
+   {
+    "q": "What is printed?",
+    "code": "print(\"python\"[1])",
+    "options": [
+     "`p`",
+     "`y`",
+     "`t`",
+     "`n`"
+    ],
+    "answer": 1,
+    "why": "Counting starts from `0`, so position `1` is the second letter, `y`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "text = \"abc\"\ntext.upper()\nprint(text)",
+    "options": [
+     "`ABC`",
+     "`abc`",
+     "`Abc`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "The operation `upper` returns new text and does not change the original. Here the result was not saved, so `text` stays `abc`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "print(\"a b c\".split())",
+    "options": [
+     "`a b c`",
+     "`['a', 'b', 'c']`",
+     "`3`",
+     "`['abc']`"
+    ],
+    "answer": 1,
+    "why": "The operation `split` splits by spaces and returns a list: `['a', 'b', 'c']`."
+   }
+  ]
+ },
+ {
+  "title": "Python 8: Dictionaries",
+  "lang": "python",
+  "v2": true,
+  "pages": [
+   {
+    "title": "A dictionary: key and value",
+    "text": [
+     "A dictionary keeps values by name, not by position. Each item is a pair: a key and a value. You write it between curly brackets, with a colon between the key and the value.",
+     "If you learned `JavaScript`, a dictionary is similar to an object. To reach a value, you write the key in square brackets."
+    ],
+    "example": "person = {\"name\": \"Dana\", \"age\": 12}\nprint(person[\"name\"])\nprint(person[\"age\"])",
+    "trace": [
+     [
+      "person = {...}",
+      "A dictionary with two items is created: `name` and `age`."
+     ],
+     [
+      "print(person[\"name\"])",
+      "The value of the key `name`: `Dana`."
+     ],
+     [
+      "print(person[\"age\"])",
+      "The value of the key `age`: `12`."
+     ]
+    ],
+    "warn": "Asking for a key that is not in the dictionary causes an error."
+   },
+   {
+    "title": "Adding and changing",
+    "text": [
+     "To add an item or change an existing value, you write the key in square brackets and give it a value with `=`. If the key exists, the value is replaced. If not, a new item is added.",
+     "The function `len` counts how many items there are in a dictionary."
+    ],
+    "example": "person = {\"name\": \"Dana\"}\nperson[\"city\"] = \"Haifa\"\nperson[\"name\"] = \"Dina\"\nprint(person)\nprint(len(person))",
+    "trace": [
+     [
+      "person[\"city\"] = \"Haifa\"",
+      "The key `city` did not exist, so a new item was added."
+     ],
+     [
+      "person[\"name\"] = \"Dina\"",
+      "The key `name` already existed, so its value was replaced."
+     ],
+     [
+      "print(len(person))",
+      "The dictionary has two items, so `2`."
+     ]
+    ]
+   },
+   {
+    "title": "Going over a dictionary",
+    "text": [
+     "A loop over a dictionary goes over the keys. The operation `values` gives the values, and the operation `items` gives pairs of a key and a value.",
+     "The word `in` checks whether a key exists in a dictionary."
+    ],
+    "example": "prices = {\"apple\": 3, \"pear\": 5}\nfor key in prices:\n    print(key)\nfor key, value in prices.items():\n    print(key, value)\nprint(\"apple\" in prices)",
+    "trace": [
+     [
+      "for key in prices:",
+      "In every round `key` is one key: `apple`, then `pear`."
+     ],
+     [
+      "for key, value in prices.items():",
+      "In every round there is both a key and a value, and you can use both."
+     ],
+     [
+      "print(\"apple\" in prices)",
+      "`apple` is a key in the dictionary, so `True`."
+     ]
+    ]
+   },
+   {
+    "title": "A dictionary for counting",
+    "text": [
+     "A dictionary is an excellent way to count. The key is what you count, and the value is the count. The operation `get` returns the value of a key, and if it is not there, it returns a default value that we choose, here `0`."
+    ],
+    "example": "counts = {}\nfor ch in \"aab\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+    "trace": [
+     [
+      "counts = {}",
+      "An empty dictionary."
+     ],
+     [
+      "counts.get(ch, 0)",
+      "If the letter is already in the dictionary we get its count, and if not we get `0`."
+     ],
+     [
+      "counts[ch] = ... + 1",
+      "We save the updated count. After the loop: `a` appeared twice and `b` once."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "The dictionary `person` already exists. Print the value of the key `city`.",
+    "start": "person = {\"name\": \"Dana\", \"city\": \"Haifa\"}\n",
+    "expected": "Haifa",
+    "hint": "person = {\"name\": \"Dana\", \"city\": \"Haifa\"}\nprint(person[\"city\"])",
+    "nudge": "Write the name of the dictionary followed by the key in square brackets."
+   },
+   {
+    "desc": "Add to the dictionary `stock` the key `\"pear\"` with the value `4`, and print how many items there are now in the dictionary.",
+    "start": "stock = {\"apple\": 7}\n",
+    "expected": "2",
+    "hint": "stock = {\"apple\": 7}\nstock[\"pear\"] = 4\nprint(len(stock))",
+    "nudge": "You give a value to a new key with `=`, and then count with `len`."
+   },
+   {
+    "desc": "Write a function `get_age` that receives a dictionary of a person and returns the value of the key `age`.",
+    "start": "def get_age(person):\n    \n",
+    "fn": "get_age",
+    "tests": [
+     [
+      [
+       {
+        "name": "A",
+        "age": 5
+       }
+      ],
+      5
+     ],
+     [
+      [
+       {
+        "age": 40,
+        "name": "B"
+       }
+      ],
+      40
+     ]
+    ],
+    "hint": "def get_age(person):\n    return person[\"age\"]",
+    "nudge": "Reach the value by the key, in square brackets."
+   },
+   {
+    "desc": "Write a function `total_price` that receives a dictionary of prices and returns the sum of all the values.",
+    "start": "def total_price(prices):\n    \n",
+    "fn": "total_price",
+    "tests": [
+     [
+      [
+       {
+        "a": 2,
+        "b": 3
+       }
+      ],
+      5
+     ],
+     [
+      [
+       {
+        "x": 10
+       }
+      ],
+      10
+     ],
+     [
+      [
+       {}
+      ],
+      0
+     ]
+    ],
+    "hint": "def total_price(prices):\n    total = 0\n    for value in prices.values():\n        total += value\n    return total",
+    "nudge": "Go over `prices.values()` and build up a sum."
+   },
+   {
+    "desc": "Write a function `count_items` that receives a list of words and returns a dictionary that shows how many times each word appears.",
+    "start": "def count_items(items):\n    \n",
+    "fn": "count_items",
+    "tests": [
+     [
+      [
+       [
+        "a",
+        "b",
+        "a"
+       ]
+      ],
+      {
+       "a": 2,
+       "b": 1
+      }
+     ],
+     [
+      [
+       []
+      ],
+      {}
+     ],
+     [
+      [
+       [
+        "x",
+        "x",
+        "x"
+       ]
+      ],
+      {
+       "x": 3
+      }
+     ]
+    ],
+    "hint": "def count_items(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts",
+    "nudge": "Start with an empty dictionary, and in every round add `1` to the count of the value, using `get`."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is printed?",
+    "code": "d = {\"x\": 1, \"y\": 2}\nprint(d[\"y\"])",
+    "options": [
+     "`1`",
+     "`2`",
+     "`y`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "The value of the key `y` is `2`."
+   },
+   {
+    "q": "What is printed?",
+    "code": "d = {\"a\": 1}\nd[\"b\"] = 2\nprint(len(d))",
+    "options": [
+     "`1`",
+     "`2`",
+     "`3`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "A new item was added, so the dictionary has two items."
+   },
+   {
+    "q": "What is printed?",
+    "code": "d = {\"a\": 1}\nprint(\"b\" in d)",
+    "options": [
+     "`True`",
+     "`False`",
+     "`b`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "The word `in` checks keys, and `b` is not a key in the dictionary."
+   },
+   {
+    "q": "What is printed?",
+    "code": "d = {\"a\": 5}\nprint(d.get(\"z\", 0))",
+    "options": [
+     "`5`",
+     "`0`",
+     "`z`",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "The key `z` does not exist, so `get` returns the default value, `0`, and not an error."
+   }
+  ]
+ },
+ {
   "title": "Queries 1: The first query",
   "lang": "sql",
   "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
@@ -15044,6 +16344,872 @@ const course = [
     ],
     "answer": 0,
     "why": "The fixed order is `SELECT`, then `FROM`, then `WHERE`, then `ORDER BY`, and at the end `LIMIT`."
+   }
+  ]
+ },
+ {
+  "title": "Queries 4: Summaries",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Counting rows",
+    "text": [
+     "Sometimes you do not want to see the rows themselves, but to get one number that summarizes them. The function `COUNT(*)` counts how many rows there are in the result.",
+     "It counts only the rows that pass the `WHERE`, so you can count part of the table."
+    ],
+    "example": "SELECT COUNT(*) FROM pets;",
+    "trace": [
+     [
+      "SELECT COUNT(*)",
+      "Instead of showing rows, we count them."
+     ],
+     [
+      "FROM pets;",
+      "In the table `pets`. The result is one row with the number `8`."
+     ]
+    ]
+   },
+   {
+    "title": "Sum, average, smallest and biggest",
+    "text": [
+     "There are more summary functions: `SUM` adds, `AVG` gives an average, `MIN` gives the smallest value, and `MAX` the biggest. You write the name of the column inside the parentheses."
+    ],
+    "example": "SELECT SUM(weight), MIN(age), MAX(age) FROM pets;",
+    "trace": [
+     [
+      "SUM(weight)",
+      "The sum of all the weights in the table."
+     ],
+     [
+      "MIN(age)",
+      "The lowest age."
+     ],
+     [
+      "MAX(age)",
+      "The highest age."
+     ]
+    ],
+    "tip": "Each such function returns one value for the whole column, so the result is one row."
+   },
+   {
+    "title": "A summary of part of the table",
+    "text": [
+     "You can combine summary functions with `WHERE`. First the rows are filtered, and then what is left is summarized."
+    ],
+    "example": "SELECT COUNT(*), SUM(weight) FROM pets\nWHERE type = 'dog';",
+    "trace": [
+     [
+      "WHERE type = 'dog'",
+      "Only the dogs are left."
+     ],
+     [
+      "COUNT(*), SUM(weight)",
+      "We count them and add up their weights."
+     ]
+    ]
+   },
+   {
+    "title": "Rounding and an alias",
+    "text": [
+     "An average is usually not a round number. The function `ROUND` rounds: you write inside it the value and the number of digits after the decimal point. It is a good idea to give the result an alias with `AS`."
+    ],
+    "example": "SELECT ROUND(AVG(weight), 1) AS avg_weight\nFROM pets;",
+    "trace": [
+     [
+      "AVG(weight)",
+      "The average of the weights: `7.75`."
+     ],
+     [
+      "ROUND(..., 1)",
+      "Rounds to one digit after the point: `7.8`."
+     ],
+     [
+      "AS avg_weight",
+      "The heading of the column in the result."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show how many animals there are in the table.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      8
+     ]
+    ],
+    "hint": "SELECT COUNT(*) FROM pets;",
+    "nudge": "Which function counts rows?"
+   },
+   {
+    "desc": "Show how many dogs there are in the table.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      3
+     ]
+    ],
+    "hint": "SELECT COUNT(*) FROM pets WHERE type = 'dog';",
+    "nudge": "First filter with `WHERE`, and then count."
+   },
+   {
+    "desc": "Show the sum of all the weights in the table.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      62
+     ]
+    ],
+    "hint": "SELECT SUM(weight) FROM pets;",
+    "nudge": "The function that adds up the values of a column."
+   },
+   {
+    "desc": "Show the age of the oldest animal.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      9
+     ]
+    ],
+    "hint": "SELECT MAX(age) FROM pets;",
+    "nudge": "Which function gives the biggest value?"
+   },
+   {
+    "desc": "Show the average weight of the cats, rounded to one digit after the point.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      3.7
+     ]
+    ],
+    "hint": "SELECT ROUND(AVG(weight), 1) FROM pets WHERE type = 'cat';",
+    "nudge": "Filter cats, calculate an average, and wrap it in `ROUND`."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the query `SELECT COUNT(*) FROM pets WHERE age > 5;` return?",
+    "options": [
+     "The number of animals whose age is greater than `5`",
+     "All the animals whose age is greater than `5`",
+     "The biggest age",
+     "The sum of the ages"
+    ],
+    "answer": 0,
+    "why": "First `WHERE` filters, and then `COUNT(*)` counts the rows that are left."
+   },
+   {
+    "q": "Which function gives the smallest value in a column?",
+    "options": [
+     "`MIN`",
+     "`MAX`",
+     "`SUM`",
+     "`COUNT`"
+    ],
+    "answer": 0,
+    "why": "`MIN` gives the smallest value, and `MAX` the biggest."
+   },
+   {
+    "q": "How many rows are there in the result of `SELECT SUM(weight) FROM pets;`?",
+    "options": [
+     "One",
+     "Eight",
+     "Zero",
+     "As many as the number of columns"
+    ],
+    "answer": 0,
+    "why": "A summary function squeezes many rows into one value, so you get one row."
+   },
+   {
+    "q": "What does `ROUND(3.666, 1)` do?",
+    "options": [
+     "Returns `3.7`",
+     "Returns `3.6`",
+     "Returns `4`",
+     "Returns `3.666`"
+    ],
+    "answer": 0,
+    "why": "The function rounds to one digit after the point, so `3.666` becomes `3.7`."
+   }
+  ]
+ },
+ {
+  "title": "Queries 5: Grouping",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "A summary for every group",
+    "text": [
+     "You can summarize not only the whole table, but each group separately, for example how many animals there are of each kind. For this you use `GROUP BY` and the name of a column. Rows with the same value in this column are gathered together, and each group gives one row in the result."
+    ],
+    "example": "SELECT type, COUNT(*) FROM pets\nGROUP BY type;",
+    "trace": [
+     [
+      "GROUP BY type",
+      "We group the animals by kind: cats, dogs and birds."
+     ],
+     [
+      "SELECT type, COUNT(*)",
+      "For each group we show the kind and the number of animals in it."
+     ]
+    ],
+    "tip": "The column you group by usually appears after `SELECT` too, so you know which row belongs to which group."
+   },
+   {
+    "title": "Groups with different functions",
+    "text": [
+     "Each summary function works on each group separately. You can ask for several summaries together, and give them aliases."
+    ],
+    "example": "SELECT type, MAX(age) AS oldest, SUM(weight) AS total\nFROM pets\nGROUP BY type;",
+    "trace": [
+     [
+      "MAX(age) AS oldest",
+      "In each group, the highest age."
+     ],
+     [
+      "SUM(weight) AS total",
+      "In each group, the sum of the weights."
+     ]
+    ]
+   },
+   {
+    "title": "Filtering groups with `HAVING`",
+    "text": [
+     "`WHERE` filters rows before the grouping. To filter groups after they were created, for example to keep only big groups, you use `HAVING`. It comes after `GROUP BY`."
+    ],
+    "example": "SELECT type, COUNT(*) FROM pets\nGROUP BY type\nHAVING COUNT(*) > 2;",
+    "trace": [
+     [
+      "GROUP BY type",
+      "First the groups are created."
+     ],
+     [
+      "HAVING COUNT(*) > 2",
+      "Only groups with more than two animals are left."
+     ]
+    ],
+    "warn": "You do not write a summary function inside `WHERE`. A condition on a summary belongs to `HAVING`."
+   },
+   {
+    "title": "Ordering the groups",
+    "text": [
+     "`ORDER BY` comes last, and you can order by the alias of the summary. This is how you find, for example, the biggest group."
+    ],
+    "example": "SELECT type, SUM(weight) AS total FROM pets\nGROUP BY type\nORDER BY total DESC;",
+    "trace": [
+     [
+      "GROUP BY type",
+      "A group for every kind."
+     ],
+     [
+      "ORDER BY total DESC",
+      "We order the groups by the sum, from big to small."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show the kind of the animals and the number of animals of each kind.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "cat",
+      3
+     ],
+     [
+      "dog",
+      3
+     ],
+     [
+      "bird",
+      2
+     ]
+    ],
+    "hint": "SELECT type, COUNT(*) FROM pets GROUP BY type;",
+    "nudge": "You select `type` and `COUNT(*)`, and group by `type`."
+   },
+   {
+    "desc": "Show the kind and the highest age in each kind.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "cat",
+      7
+     ],
+     [
+      "dog",
+      9
+     ],
+     [
+      "bird",
+      4
+     ]
+    ],
+    "hint": "SELECT type, MAX(age) FROM pets GROUP BY type;",
+    "nudge": "The function `MAX` works on each group separately."
+   },
+   {
+    "desc": "Show the kind and the sum of the weights of each kind.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "cat",
+      11
+     ],
+     [
+      "dog",
+      49
+     ],
+     [
+      "bird",
+      2
+     ]
+    ],
+    "hint": "SELECT type, SUM(weight) FROM pets GROUP BY type;",
+    "nudge": "The same structure as before, with `SUM(weight)`."
+   },
+   {
+    "desc": "Show only the kinds that have more than two animals.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "cat"
+     ],
+     [
+      "dog"
+     ]
+    ],
+    "hint": "SELECT type FROM pets GROUP BY type HAVING COUNT(*) > 2;",
+    "nudge": "A condition on a group is written in `HAVING`, after `GROUP BY`."
+   },
+   {
+    "desc": "Show the kind and the sum of the weights (with the alias `total`), ordered from the biggest sum to the smallest.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "dog",
+      49
+     ],
+     [
+      "cat",
+      11
+     ],
+     [
+      "bird",
+      2
+     ]
+    ],
+    "ordered": true,
+    "cols": [
+     "type",
+     "total"
+    ],
+    "hint": "SELECT type, SUM(weight) AS total FROM pets GROUP BY type ORDER BY total DESC;",
+    "nudge": "Give the sum an alias, and order by the alias."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does `GROUP BY type` do?",
+    "options": [
+     "Gathers rows with the same kind, and each group gives one row",
+     "Orders the table by kind",
+     "Deletes duplicate rows",
+     "Filters only one kind"
+    ],
+    "answer": 0,
+    "why": "All the equal values in the column `type` are gathered into one group, and each group has a row in the result."
+   },
+   {
+    "q": "Where do you write a condition on the number of rows in each group?",
+    "options": [
+     "In `HAVING`",
+     "In `WHERE`",
+     "In `LIMIT`",
+     "In `FROM`"
+    ],
+    "answer": 0,
+    "why": "`WHERE` works before the grouping, on rows. A condition on a summary of a group is written in `HAVING`."
+   },
+   {
+    "q": "What does the query `SELECT type, COUNT(*) FROM pets GROUP BY type;` return in our table?",
+    "options": [
+     "Three rows, one for each kind",
+     "One row",
+     "Eight rows",
+     "No result"
+    ],
+    "answer": 0,
+    "why": "There are three different kinds: cats, dogs and birds, and each kind gets one row."
+   },
+   {
+    "q": "What is the correct order of the words?",
+    "options": [
+     "`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`",
+     "`SELECT`, `GROUP BY`, `FROM`, `WHERE`",
+     "`FROM`, `SELECT`, `GROUP BY`",
+     "`SELECT`, `FROM`, `HAVING`, `GROUP BY`"
+    ],
+    "answer": 0,
+    "why": "This is the fixed order. Each part comes only if it is needed, but the order does not change."
+   }
+  ]
+ },
+ {
+  "title": "Queries 6: Two tables",
+  "lang": "sql",
+  "setup": "CREATE TABLE authors (id INTEGER, name TEXT, country TEXT); INSERT INTO authors VALUES (1, 'Orwell', 'UK'), (2, 'Tolstoy', 'Russia'), (3, 'Austen', 'UK'), (4, 'Capek', 'Czechia'); CREATE TABLE books (id INTEGER, title TEXT, author_id INTEGER, year INTEGER, pages INTEGER); INSERT INTO books VALUES (1, '1984', 1, 1949, 328), (2, 'Animal Farm', 1, 1945, 112), (3, 'War and Peace', 2, 1869, 1225), (4, 'Emma', 3, 1815, 474), (5, 'Pride and Prejudice', 3, 1813, 432), (6, 'Anna Karenina', 2, 1877, 864);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Why several tables",
+    "text": [
+     "In a real database you do not keep everything in one table. Instead of writing the name of the author next to every book, you keep authors in one table and books in another table, and link between them.",
+     "In this part we will work with two tables: `authors` with the columns `id`, `name` and `country`, and `books` with `id`, `title`, `author_id`, `year` and `pages`.",
+     "The column `author_id` in the books table is the link: it holds the `id` of the author."
+    ],
+    "example": "SELECT * FROM authors;",
+    "trace": [
+     [
+      "SELECT * FROM authors;",
+      "We show the authors table. Every author has an `id`, and it will be used to link to the books."
+     ]
+    ],
+    "tip": "To see the books as well, change the example to `books` and run it again."
+   },
+   {
+    "title": "`JOIN`: connecting tables",
+    "text": [
+     "The command `JOIN` connects rows from two tables. After `ON` you write by which condition to connect: here, the `author_id` of the book equals the `id` of the author.",
+     "This way you get one row that holds both details about the book and about its author."
+    ],
+    "example": "SELECT books.title, authors.name\nFROM books\nJOIN authors ON books.author_id = authors.id;",
+    "trace": [
+     [
+      "FROM books",
+      "We start from the books table."
+     ],
+     [
+      "JOIN authors ON books.author_id = authors.id",
+      "For every book we find the author whose `id` equals the `author_id` of the book."
+     ],
+     [
+      "SELECT books.title, authors.name",
+      "We show the name of the book and the name of the author."
+     ]
+    ],
+    "tip": "You write the name of the table before the name of the column, with a dot, so it is clear which table the column is from."
+   },
+   {
+    "title": "Shortening table names",
+    "text": [
+     "You write table names many times, so it is common to give every table a short alias after its name. Then you use the alias instead of the full name."
+    ],
+    "example": "SELECT b.title, a.name\nFROM books b\nJOIN authors a ON b.author_id = a.id;",
+    "trace": [
+     [
+      "FROM books b",
+      "The alias of `books` is `b`."
+     ],
+     [
+      "JOIN authors a",
+      "The alias of `authors` is `a`."
+     ],
+     [
+      "b.title, a.name",
+      "We refer to the columns by the short aliases."
+     ]
+    ]
+   },
+   {
+    "title": "`JOIN` with filtering and grouping",
+    "text": [
+     "After `JOIN` you can continue as usual with `WHERE`, `GROUP BY` and `ORDER BY`. You can filter by a column of the second table, and summarize by author."
+    ],
+    "example": "SELECT a.name, SUM(b.pages) AS total_pages\nFROM books b\nJOIN authors a ON b.author_id = a.id\nGROUP BY a.name;",
+    "trace": [
+     [
+      "JOIN authors a ON ...",
+      "To every book we attach its author."
+     ],
+     [
+      "GROUP BY a.name",
+      "We group by the name of the author."
+     ],
+     [
+      "SUM(b.pages)",
+      "For every author we add up the number of pages of all his or her books."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Show the name of the book (`title`) and the name of the author (`name`) of all the books.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "1984",
+      "Orwell"
+     ],
+     [
+      "Animal Farm",
+      "Orwell"
+     ],
+     [
+      "War and Peace",
+      "Tolstoy"
+     ],
+     [
+      "Emma",
+      "Austen"
+     ],
+     [
+      "Pride and Prejudice",
+      "Austen"
+     ],
+     [
+      "Anna Karenina",
+      "Tolstoy"
+     ]
+    ],
+    "hint": "SELECT b.title, a.name FROM books b JOIN authors a ON b.author_id = a.id;",
+    "nudge": "Connect `books` to `authors` when `author_id` equals `id`."
+   },
+   {
+    "desc": "Show the names of the books that were written by authors from the country `UK`.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "1984"
+     ],
+     [
+      "Animal Farm"
+     ],
+     [
+      "Emma"
+     ],
+     [
+      "Pride and Prejudice"
+     ]
+    ],
+    "hint": "SELECT b.title FROM books b JOIN authors a ON b.author_id = a.id WHERE a.country = 'UK';",
+    "nudge": "After the `JOIN` you add `WHERE` on the column `country`."
+   },
+   {
+    "desc": "Show the name of the author of the book `War and Peace`.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Tolstoy"
+     ]
+    ],
+    "hint": "SELECT a.name FROM books b JOIN authors a ON b.author_id = a.id WHERE b.title = 'War and Peace';",
+    "nudge": "Filter by `title`, and show the `name` of the author."
+   },
+   {
+    "desc": "Show the name of each author and the sum of the pages of his or her books.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "Orwell",
+      440
+     ],
+     [
+      "Tolstoy",
+      2089
+     ],
+     [
+      "Austen",
+      906
+     ]
+    ],
+    "hint": "SELECT a.name, SUM(b.pages) FROM books b JOIN authors a ON b.author_id = a.id GROUP BY a.name;",
+    "nudge": "Connect, group by the name of the author, and sum up `pages`."
+   },
+   {
+    "desc": "Show the name of the book and the name of the author of books with more than `400` pages, from the longest to the shortest.",
+    "start": "-- write your query here\n",
+    "expected": [
+     [
+      "War and Peace",
+      "Tolstoy"
+     ],
+     [
+      "Anna Karenina",
+      "Tolstoy"
+     ],
+     [
+      "Emma",
+      "Austen"
+     ],
+     [
+      "Pride and Prejudice",
+      "Austen"
+     ]
+    ],
+    "ordered": true,
+    "hint": "SELECT b.title, a.name FROM books b JOIN authors a ON b.author_id = a.id WHERE b.pages > 400 ORDER BY b.pages DESC;",
+    "nudge": "Add `WHERE` on `pages`, followed by `ORDER BY` in descending order."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the column `author_id` in the books table?",
+    "options": [
+     "The link to the authors table: the `id` of the author",
+     "The name of the author",
+     "The number of pages",
+     "The year of publication"
+    ],
+    "answer": 0,
+    "why": "The column `author_id` holds the `id` of the author, and with its help `JOIN` finds the author of every book."
+   },
+   {
+    "q": "What do you write after the word `ON`?",
+    "options": [
+     "The condition by which the rows are connected",
+     "The name of the column to show",
+     "The number of rows",
+     "The name of the new table"
+    ],
+    "answer": 0,
+    "why": "After `ON` comes a comparison between columns of the two tables, for example `b.author_id = a.id`."
+   },
+   {
+    "q": "What does `FROM books b` say?",
+    "options": [
+     "The table `books` has a short alias, `b`",
+     "There is a new table named `b`",
+     "The table `books` was deleted",
+     "The column `b` was selected"
+    ],
+    "answer": 0,
+    "why": "A word that comes after a table name is a short alias for the table, which you can use later in the query."
+   },
+   {
+    "q": "Why do you write `a.name` and not just `name`?",
+    "options": [
+     "So it is clear which table the column is from",
+     "Because you must write a dot",
+     "Because `name` is a forbidden word",
+     "To order the result"
+    ],
+    "answer": 0,
+    "why": "When two tables can contain a column with the same name, you write the table before the name of the column."
+   }
+  ]
+ },
+ {
+  "title": "Queries 7: Changing data",
+  "lang": "sql",
+  "setup": "CREATE TABLE pets (id INTEGER, name TEXT, type TEXT, age INTEGER, weight INTEGER); INSERT INTO pets VALUES (1, 'Mia', 'cat', 3, 4), (2, 'Rex', 'dog', 5, 18), (3, 'Bo', 'dog', 1, 6), (4, 'Luna', 'cat', 7, 4), (5, 'Coco', 'bird', 2, 1), (6, 'Max', 'dog', 9, 25), (7, 'Nala', 'cat', 1, 3), (8, 'Kiwi', 'bird', 4, 1);",
+  "v2": true,
+  "pages": [
+   {
+    "title": "Adding a row: `INSERT`",
+    "text": [
+     "Until now we only read data. To add a new row you use `INSERT INTO`, the name of the table, and after `VALUES` the values in parentheses, in the order of the columns.",
+     "This changes the table itself. In the examples here you can run again and again, because the database resets with every run."
+    ],
+    "example": "INSERT INTO pets VALUES (9, 'Pip', 'bird', 1, 1);\nSELECT * FROM pets WHERE id = 9;",
+    "trace": [
+     [
+      "INSERT INTO pets VALUES (...)",
+      "We add a new row, and the values match the columns in order."
+     ],
+     [
+      "SELECT * FROM pets WHERE id = 9;",
+      "We check that the row was added, with a regular query."
+     ]
+    ],
+    "tip": "After a change it is a good idea to check it with `SELECT`."
+   },
+   {
+    "title": "Changing values: `UPDATE`",
+    "text": [
+     "The command `UPDATE` changes values in existing rows. After `SET` you write which column to change and to which value, and after `WHERE` which rows."
+    ],
+    "example": "UPDATE pets SET age = 4 WHERE name = 'Bo';\nSELECT name, age FROM pets WHERE name = 'Bo';",
+    "trace": [
+     [
+      "UPDATE pets SET age = 4",
+      "We change the column `age` to `4`."
+     ],
+     [
+      "WHERE name = 'Bo'",
+      "Only in the row where the name of the animal is `Bo`."
+     ]
+    ],
+    "warn": "`UPDATE` without `WHERE` changes all the rows in the table! Always check that you wrote `WHERE`."
+   },
+   {
+    "title": "Deleting rows: `DELETE`",
+    "text": [
+     "The command `DELETE FROM` deletes rows. Here too `WHERE` decides which rows. Without `WHERE` all the rows in the table are deleted."
+    ],
+    "example": "DELETE FROM pets WHERE type = 'bird';\nSELECT COUNT(*) FROM pets;",
+    "trace": [
+     [
+      "DELETE FROM pets WHERE type = 'bird'",
+      "We delete all the birds."
+     ],
+     [
+      "SELECT COUNT(*) FROM pets;",
+      "We check how many animals are left: `6`."
+     ]
+    ],
+    "warn": "There is no undo button. In real work it is a good idea to run first a `SELECT` with the same `WHERE`, and see which rows will be affected."
+   },
+   {
+    "title": "Missing values: `NULL`",
+    "text": [
+     "You can add a row and give only some of the columns, if you write their names after the name of the table. A column that did not get a value gets `NULL`, meaning a missing value."
+    ],
+    "example": "INSERT INTO pets (id, name, type)\nVALUES (10, 'Zed', 'cat');\nSELECT * FROM pets WHERE id = 10;",
+    "trace": [
+     [
+      "INSERT INTO pets (id, name, type)",
+      "Only three columns get a value."
+     ],
+     [
+      "VALUES (10, 'Zed', 'cat')",
+      "The values are in the order of the chosen columns."
+     ],
+     [
+      "SELECT ...",
+      "In the columns `age` and `weight` you see `NULL`."
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "desc": "Add a new animal to the table: the `id` is `9`, the name `Pip`, the kind `bird`, the age `1` and the weight `1`.",
+    "start": "-- write your statement here\n",
+    "verify": "SELECT * FROM pets WHERE id = 9;",
+    "expected": [
+     [
+      9,
+      "Pip",
+      "bird",
+      1,
+      1
+     ]
+    ],
+    "hint": "INSERT INTO pets VALUES (9, 'Pip', 'bird', 1, 1);",
+    "nudge": "The values are written in the order of the columns: `id`, `name`, `type`, `age`, `weight`."
+   },
+   {
+    "desc": "Change the age of `Bo` to `2`.",
+    "start": "-- write your statement here\n",
+    "verify": "SELECT name, age FROM pets WHERE name = 'Bo';",
+    "expected": [
+     [
+      "Bo",
+      2
+     ]
+    ],
+    "hint": "UPDATE pets SET age = 2 WHERE name = 'Bo';",
+    "nudge": "Do not forget `WHERE`, to change only `Bo`."
+   },
+   {
+    "desc": "Delete all the birds from the table.",
+    "start": "-- write your statement here\n",
+    "verify": "SELECT COUNT(*) FROM pets;",
+    "expected": [
+     [
+      6
+     ]
+    ],
+    "hint": "DELETE FROM pets WHERE type = 'bird';",
+    "nudge": "`DELETE FROM`, the name of the table, and a `WHERE` that chooses the birds."
+   },
+   {
+    "desc": "Increase by `1` the weight of all the dogs.",
+    "start": "-- write your statement here\n",
+    "verify": "SELECT name, weight FROM pets WHERE type = 'dog';",
+    "expected": [
+     [
+      "Rex",
+      19
+     ],
+     [
+      "Bo",
+      7
+     ],
+     [
+      "Max",
+      26
+     ]
+    ],
+    "hint": "UPDATE pets SET weight = weight + 1 WHERE type = 'dog';",
+    "nudge": "The new value is calculated from the old value: `weight = weight + 1`."
+   },
+   {
+    "desc": "Add an animal with `id` `10`, named `Zed` and of the kind `cat`, without giving an age and weight.",
+    "start": "-- write your statement here\n",
+    "verify": "SELECT name, age FROM pets WHERE id = 10;",
+    "expected": [
+     [
+      "Zed",
+      null
+     ]
+    ],
+    "hint": "INSERT INTO pets (id, name, type) VALUES (10, 'Zed', 'cat');",
+    "nudge": "Write the names of the three columns after the name of the table, and then the three values."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What happens if you write `UPDATE pets SET age = 1;` without `WHERE`?",
+    "options": [
+     "The age of all the animals becomes `1`",
+     "Nothing happens",
+     "There is an error",
+     "Only the first row changes"
+    ],
+    "answer": 0,
+    "why": "Without `WHERE` the change applies to all the rows in the table. This is why you always check that you wrote it."
+   },
+   {
+    "q": "Which command adds a new row to a table?",
+    "options": [
+     "`INSERT INTO`",
+     "`UPDATE`",
+     "`DELETE FROM`",
+     "`SELECT`"
+    ],
+    "answer": 0,
+    "why": "`INSERT INTO` adds a row, `UPDATE` changes existing rows, and `DELETE FROM` deletes rows."
+   },
+   {
+    "q": "What is the value of the column `age` in the row that was added with `INSERT INTO pets (id, name, type) VALUES (11, 'Kit', 'cat');`?",
+    "options": [
+     "`NULL`, a missing value",
+     "`0`",
+     "An empty text",
+     "Error"
+    ],
+    "answer": 0,
+    "why": "A column that did not get a value gets `NULL`, meaning a missing value."
+   },
+   {
+    "q": "What is a good idea to do before `DELETE FROM pets WHERE age > 5;`?",
+    "options": [
+     "First run a `SELECT` with the same `WHERE`, and see what will be deleted",
+     "Run it twice",
+     "Delete the `WHERE`",
+     "Nothing, you can undo later"
+    ],
+    "answer": 0,
+    "why": "There is no undo button. A `SELECT` with the same condition shows exactly which rows will be affected."
    }
   ]
  }

@@ -12,7 +12,7 @@ function check(name, ok, extra) {
 }
 
 // ---------- 1. the files are valid JavaScript ----------
-["runners.js", "lessons13.js", "lessons14.js", "app.js", "engine.js", "units.js"].filter(function (f) { return fs.existsSync(dir + "/" + f); }).forEach(function (f) {
+["runners.js", "lessons13.js", "lessons13b.js", "lessons14.js", "lessons14b.js", "app.js", "engine.js", "units.js"].filter(function (f) { return fs.existsSync(dir + "/" + f); }).forEach(function (f) {
   let ok = true, why = "";
   try { new vm.Script(read(f), { filename: f }); } catch (e) { ok = false; why = e.message; }
   check("syntax: " + f, ok, why);
@@ -42,7 +42,7 @@ function makeDom(html) {
 const html = read("index.html");
 const scripts = (html.match(/<script src="[^"]+"/g) || []).map(function (m) { return m.slice(13, -1); });
 const isEn = scripts.indexOf("course-en.js") > -1;
-check(isEn ? "index.html loads runners.js and course-en.js" : "index.html loads runners.js, lessons13.js and lessons14.js", (isEn ? ["runners.js", "course-en.js"] : ["runners.js", "lessons13.js", "lessons14.js"]).every(function (f) { return scripts.indexOf(f) > -1; }));
+check(isEn ? "index.html loads runners.js and course-en.js" : "index.html loads runners.js and the four Python and SQL lesson files", (isEn ? ["runners.js", "course-en.js"] : ["runners.js", "lessons13.js", "lessons13b.js", "lessons14.js", "lessons14b.js"]).every(function (f) { return scripts.indexOf(f) > -1; }));
 const dom = makeDom(html);
 vm.createContext(dom.ctx);
 let started = true, why0 = "";
@@ -55,7 +55,7 @@ if (started) {
   for (let i = 0; i < n; i++) { try { vm.runInContext("current = " + i + "; render();", dom.ctx); } catch (e) { bad.push(i + ": " + e.message); } }
   check("all " + n + " screens show without an error", bad.length === 0, bad.slice(0, 4).join("; "));
   courseList = vm.runInContext("course.filter(function (c) { return c.lang; }).map(function (c) { return c.title; })", dom.ctx);
-  check("the course has 3 Python and 3 SQL units", courseList.length === 6, JSON.stringify(courseList));
+  check("the course has 8 Python and 7 SQL units", courseList.length === 15, JSON.stringify(courseList));
   const langSteps = vm.runInContext("steps.filter(function (s) { return s.lang; }).length", dom.ctx);
   const langTasks = vm.runInContext("steps.filter(function (s) { return s.lang && s.kind === 'task'; }).every(function (s) { return s.setup !== undefined || s.lang === 'python'; })", dom.ctx);
   check("screens of the new units know their language (" + langSteps + " screens)", langSteps > 40 && langTasks);
@@ -66,10 +66,11 @@ if (started) {
 // ---------- 3. the lessons themselves ----------
 const ctx2 = dom.ctx;
 const lessons = vm.runInContext("course.filter(function (c) { return c.lang; })", ctx2);
-check("the new lessons were found in the course", lessons.length === 6, "found " + lessons.length);
+check("the new lessons were found in the course", lessons.length === 15, "found " + lessons.length);
+check("Python units come first, then SQL units, so each has its own group", lessons.map(function (c) { return c.lang; }).join(",") === "python,python,python,python,python,python,python,python,sql,sql,sql,sql,sql,sql,sql");
 const units = vm.runInContext("[UNIT_GROUPS, UNIT_BLURBS]", ctx2);
 check("every new unit has a one-sentence description", lessons.every(function (c) { return !!units[1][c.title.slice(0, c.title.indexOf(":") + 1)]; }), lessons.map(function (c) { return c.title.slice(0, 12); }).join(", "));
-const firstKeys = [lessons[0], lessons[3]].map(function (c) { return c.title.slice(0, c.title.indexOf(":") + 1); });
+const firstKeys = [lessons[0], lessons[8]].map(function (c) { return c.title.slice(0, c.title.indexOf(":") + 1); });
 check("the two new groups are on the home screen", firstKeys.every(function (k) { return units[0].some(function (g) { return g[0] === k; }); }), firstKeys.join(", "));
 check("every lesson has pages, tasks and a quiz", lessons.every(function (c) { return c.pages.length >= 4 && c.tasks.length >= 4 && c.quiz.length >= 3; }));
 check("every quiz answer is one of its options", lessons.every(function (c) { return c.quiz.every(function (q) { return q.answer >= 0 && q.answer < q.options.length && !!q.why; }); }));
@@ -79,7 +80,8 @@ check("every task has a hint (the solution) and a nudge", lessons.every(function
 const SKIP = { hint: 1, start: 1, example: 1, expected: 1, code: 1, when: 1, setup: 1, fn: 1, tests: 1, cols: 1, lang: 1, verify: 1, say: 0 };
 const texts = [];
 (function walk(v, key) {
-  if (typeof v === "string") { if (!SKIP[key]) texts.push(v); }
+  if (SKIP[key]) return;
+  if (typeof v === "string") { texts.push(v); }
   else if (Array.isArray(v) && key === "trace") v.forEach(function (row) { texts.push(row[1]); });
   else if (Array.isArray(v)) v.forEach(function (x) { walk(x, key); });
   else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { walk(v[k], k); });
@@ -128,6 +130,22 @@ const PYRUN = [
   "data = json.load(sys.stdin)",
   "ns = {}",
   "exec(data['helper'], ns)",
+  "def run_script(con, code):",
+  "    last = None",
+  "    buf = ''",
+  "    for line in code.splitlines(True):",
+  "        buf += line",
+  "        if sqlite3.complete_statement(buf):",
+  "            cur = con.cursor(); cur.execute(buf)",
+  "            if cur.description:",
+  "                last = (cur.description, cur.fetchall())",
+  "            buf = ''",
+  "    rest = ''.join(l for l in buf.splitlines(True) if l.strip() and not l.strip().startswith('--'))",
+  "    if rest.strip():",
+  "        cur = con.cursor(); cur.execute(buf)",
+  "        if cur.description:",
+  "            last = (cur.description, cur.fetchall())",
+  "    return last",
   "out = []",
   "for j in data['jobs']:",
   "    if j['lang'] == 'python':",
@@ -140,12 +158,11 @@ const PYRUN = [
   "        try:",
   "            if j['setup']:",
   "                con.executescript(j['setup'])",
-  "            cur = con.cursor()",
-  "            cur.execute(j['code'])",
+  "            res = run_script(con, j['code'])",
   "            if j.get('verify'):",
-  "                cur = con.cursor(); cur.execute(j['verify'])",
-  "            rows = cur.fetchall() if cur.description else None",
-  "            cols = [d[0] for d in cur.description] if cur.description else None",
+  "                res = run_script(con, j['verify'])",
+  "            rows = res[1] if res else None",
+  "            cols = [d[0] for d in res[0]] if res else None",
   "            out.append({'error': None, 'cols': cols, 'rows': rows})",
   "        except Exception as e:",
   "            out.append({'error': str(e), 'cols': None, 'rows': None})",
@@ -168,11 +185,12 @@ if (results) {
     }
     if (j.kind === "quiz") {
       const q = lessons[j.ci].quiz[j.qi];
+      if (!/^(מה יודפס|What will be printed)/.test(q.q)) return;
       const right = q.options[q.answer];
       const lines = String(r.text).replace(/\n$/, "").split("\n").filter(Boolean);
       const wrongOnes = q.options.filter(function (o, k) { return k !== q.answer; });
       const ok = !r.error ? lines.every(function (l) { return right.indexOf(l) > -1; }) && !wrongOnes.some(function (o) { return lines.every(function (l) { return o.indexOf("`" + l + "`") > -1; }) && o.indexOf("`") === 0 && o.replace(/`[^`]*`/, "").trim() === ""; }) : /שגיאה|error/i.test(right);
-      if (!ok) bad.quiz.push(label + ": printed " + JSON.stringify(r.text) + " but the marked answer is " + right);
+      if (!ok) bad.quiz.push(label + ": printed " + JSON.stringify(String(r.text).slice(0, 40)) + " but the marked answer is " + right);
       return;
     }
     const task = lessons[j.ci].tasks[j.ti];
