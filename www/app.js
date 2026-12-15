@@ -618,9 +618,9 @@ const nav = (function () {
   return {
     // call after every screen is drawn. A screen is the home list, or one unit (moving between its pages adds nothing)
     after: function () {
-      if (homeOpen && homeView === "notes") {
+      if (homeOpen && (homeView === "notes" || homeView === "practice")) {
         if (!stack.length) stack.push({ id: "home" });
-        if (stack[stack.length - 1].id !== "notes") stack.push({ id: "notes" });
+        if (stack[stack.length - 1].id !== homeView) stack.push({ id: homeView });
         return;
       }
       if (homeOpen) { stack = [{ id: "home" }]; return; }
@@ -635,7 +635,7 @@ const nav = (function () {
       if (stack.length <= 1) return false;
       stack.pop();
       const t = stack[stack.length - 1];
-      if (t.id === "home") showHome(); else if (t.id === "notes") showNotes(); else { current = t.current; render(); }
+      if (t.id === "home") showHome(); else if (t.id === "notes") showNotes(); else if (t.id === "practice") showPractice(); else { current = t.current; render(); }
       return true;
     },
     size: function () { return stack.length; },
@@ -837,6 +837,12 @@ function showHome() {
   notesBtn.type = "button";
   notesBtn.onclick = function () { showNotes(); };
   home.appendChild(notesBtn);
+  if (typeof showPractice === "function") {
+    const practiceBtn = makeEl("button", "btn btn-primary home-practice", "Practice: endless questions");
+    practiceBtn.type = "button";
+    practiceBtn.onclick = function () { showPractice(); };
+    home.appendChild(practiceBtn);
+  }
   let nextCi = -1;
   course.forEach(function (c, ci) { if (nextCi === -1 && unitStatus(unitStats(ci)) !== "done") nextCi = ci; });
   let lastGroup = null;

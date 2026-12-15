@@ -243,4 +243,76 @@ if (results) {
   check("python checker: True is not the number 1", out[6].status === "fail");
 }
 
+
+// ---------- 6. the practice screen ----------
+if (started && typeof vm.runInContext("typeof showPractice", dom.ctx) === "string" && vm.runInContext("typeof showPractice", dom.ctx) === "function") {
+  const bank = vm.runInContext("practiceBank()", dom.ctx);
+  check("practice bank: " + bank.length + " questions, each with options and a valid answer", bank.length > 100 && bank.every(function (q) { return q.options.length >= 2 && q.answer >= 0 && q.answer < q.options.length && !!q.q; }));
+  // every code template: made 25 times, run, and checked for enough different wrong answers
+  const specs = [];
+  for (let i = 0; i < 25; i++) {
+    const made = vm.runInContext("GENS.map(function (g) { const s = g.make(); return { lang: g.lang, code: s.code, alts: s.alts, extra: s.extra || [], why: s.why }; })", dom.ctx);
+    made.forEach(function (m, gi) { m.gi = gi; specs.push(m); });
+  }
+  const jobs2 = [];
+  specs.forEach(function (s, si) {
+    [s.code].concat(s.alts).forEach(function (code, k) { jobs2.push({ si: si, k: k, lang: s.lang, code: code }); });
+  });
+  const ex = vm.runInContext("(function (code) { const r = execute(code); return r.error ? { error: String(r.error) } : { text: r.text }; })", dom.ctx);
+  const PYB = [
+    "import sys, json, sqlite3",
+    "d = json.load(sys.stdin)",
+    "ns = {}",
+    "exec(d['helper'], ns)",
+    "out = []",
+    "for j in d['jobs']:",
+    "    if j['lang'] == 'python':",
+    "        r = json.loads(ns['py_demo'](j['code']))",
+    "        out.append({'error': r['error'], 'text': r['text']})",
+    "    else:",
+    "        con = sqlite3.connect(':memory:')",
+    "        try:",
+    "            con.executescript(d['setup'])",
+    "            cur = con.cursor(); cur.execute(j['code'])",
+    "            rows = cur.fetchall()",
+    "            cols = [x[0] for x in cur.description]",
+    "            out.append({'error': None, 'text': '\\n'.join([' | '.join(cols)] + [' | '.join('NULL' if v is None else str(v) for v in row) for row in rows]) if rows else ''})",
+    "        except Exception as e:",
+    "            out.append({'error': str(e), 'text': ''})",
+    "print(json.dumps(out))",
+  ].join("\n");
+  const setupSql = vm.runInContext("PRACTICE_SQL_SETUP", dom.ctx);
+  const res2 = new Array(jobs2.length);
+  const rest = [];
+  jobs2.forEach(function (j, i) { if (j.lang === "js") res2[i] = ex(j.code); else rest.push(i); });
+  const rr = cp.spawnSync("python3", ["-c", PYB], { input: JSON.stringify({ helper: R.PY_HELPER, setup: setupSql, jobs: rest.map(function (i) { return jobs2[i]; }) }), encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+  let pyOk = rr.status === 0;
+  if (pyOk) JSON.parse(rr.stdout).forEach(function (r, n) { res2[rest[n]] = r; });
+  check("practice templates: python3 ran the Python and SQL questions", pyOk, (rr.stderr || "").slice(-200));
+  if (pyOk) {
+    const perturb = vm.runInContext("pPerturb", dom.ctx);
+    const problems = [];
+    specs.forEach(function (s, si) {
+      const mine = jobs2.map(function (j, i) { return j.si === si ? res2[i] : null; }).filter(Boolean);
+      const correct = mine[0];
+      if (correct.error || !correct.text) { problems.push("template " + s.gi + " (" + s.lang + ") gave no answer: " + String(correct.error || "empty") + " | " + s.code.slice(0, 60)); return; }
+      if (s.lang === "sql" && correct.text.split("\n").length > 7) return;
+      const wrong = [];
+      mine.slice(1).forEach(function (r) { if (!r.error && r.text && r.text !== correct.text && wrong.indexOf(r.text) < 0) wrong.push(r.text); });
+      s.extra.forEach(function (e) { if (e !== correct.text && wrong.indexOf(e) < 0) wrong.push(e); });
+      perturb(correct.text).forEach(function (p) { if (p !== correct.text && wrong.indexOf(p) < 0) wrong.push(p); });
+      if (wrong.length < 3) problems.push("template " + s.gi + " (" + s.lang + ") has only " + wrong.length + " wrong answers: " + correct.text.slice(0, 30));
+      mine.slice(1).forEach(function (r) { if (r.error) problems.push("template " + s.gi + " alt error: " + String(r.error).slice(0, 80)); });
+    });
+    check("practice templates: " + specs.length + " generated questions all have an answer and 3 wrong answers", problems.length === 0, problems.slice(0, 5).join("\n       "));
+  }
+  // the screen itself, on the fake screen
+  let shown = "";
+  try {
+    vm.runInContext("homeOpen = false; showPractice();", dom.ctx);
+    shown = "ok";
+  } catch (e) { shown = e.message; }
+  check("the practice screen opens", shown === "ok", shown);
+}
+
 console.log("\n" + pass + " checks passed, " + fail + " failed.");
