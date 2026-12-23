@@ -264,6 +264,17 @@ if (started && typeof vm.runInContext("typeof showPractice", dom.ctx) === "strin
     "d = json.load(sys.stdin)",
     "ns = {}",
     "exec(d['helper'], ns)",
+    "def run_script(con, code):",
+    "    last = None",
+    "    buf = ''",
+    "    for line in code.splitlines(True):",
+    "        buf += line",
+    "        if sqlite3.complete_statement(buf):",
+    "            cur = con.cursor(); cur.execute(buf)",
+    "            if cur.description:",
+    "                last = (cur.description, cur.fetchall())",
+    "            buf = ''",
+    "    return last",
     "out = []",
     "for j in d['jobs']:",
     "    if j['lang'] == 'python':",
@@ -273,9 +284,9 @@ if (started && typeof vm.runInContext("typeof showPractice", dom.ctx) === "strin
     "        con = sqlite3.connect(':memory:')",
     "        try:",
     "            con.executescript(d['setup'])",
-    "            cur = con.cursor(); cur.execute(j['code'])",
-    "            rows = cur.fetchall()",
-    "            cols = [x[0] for x in cur.description]",
+    "            res = run_script(con, j['code'])",
+    "            rows = res[1]",
+    "            cols = [x[0] for x in res[0]]",
     "            out.append({'error': None, 'text': '\\n'.join([' | '.join(cols)] + [' | '.join('NULL' if v is None else str(v) for v in row) for row in rows]) if rows else ''})",
     "        except Exception as e:",
     "            out.append({'error': str(e), 'text': ''})",
@@ -306,6 +317,9 @@ if (started && typeof vm.runInContext("typeof showPractice", dom.ctx) === "strin
     });
     check("practice templates: " + specs.length + " generated questions all have an answer and 3 wrong answers", problems.length === 0, problems.slice(0, 5).join("\n       "));
   }
+  // every concept that a unit teaches has at least 3 templates
+  const conceptCounts = vm.runInContext("(function () { const n = {}; GENS.forEach(function (g) { const k = g.lang + ':' + g.c; n[k] = (n[k] || 0) + 1; }); const need = []; UNIT_CONCEPTS.forEach(function (u) { u[2].forEach(function (c) { need.push(u[1] + ':' + c); }); }); return need.filter(function (k) { return (n[k] || 0) < 3; }); })()", dom.ctx);
+  check("practice templates: " + vm.runInContext("GENS.length", dom.ctx) + " templates, every taught concept has at least 3", conceptCounts.length === 0, conceptCounts.join(", "));
   // the screen itself, on the fake screen
   let shown = "";
   try {
