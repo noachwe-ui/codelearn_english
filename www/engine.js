@@ -255,7 +255,7 @@ function checkHtmlTask(task, code) {
 // The page shown in the preview: a bare snippet gets a white page with Hebrew direction
 function previewDoc(code) {
   if (/<html[\s>]/i.test(code)) return code;
-  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font-family:sans-serif;margin:12px;color:#111;background:#fff;line-height:1.5}</style></head><body>' + code + "</body></html>";
+  return '<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font-family:sans-serif;margin:12px;color:#111;background:#fff;line-height:1.5}</style></head><body>' + code + "</body></html>";
 }
 
 // ----- prompt coach: checks a request written to an AI tool against a list of things a good request has. It points at what is missing and never writes the answer. -----
